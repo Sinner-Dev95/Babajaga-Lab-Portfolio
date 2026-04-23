@@ -1,0 +1,463 @@
+/* homepage.css */
+/* ============================================
+   ALTERNANZA SFONDI SEZIONI
+   ============================================ */
+
+.cosa-realizzo,
+.ottimizzazione-seo,
+.about {
+    background-color: var(--sfondo-alt);
+}
+
+/* ============================================
+   1. HERO SECTION
+   ============================================ */
+
+.hero-section-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spazio-1);
+}
+
+
+
+
+
+/* ============================================
+   2. FEATURED WORK - SPLIDE SLIDER
+   ============================================ */
+
+.featured-work {
+    padding: 0 0 var(--spazio-6) 0;
+}
+
+.featured-work-container {
+    padding-top: 0;
+}
+
+/* ── Reset posizionamento Splide ── */
+.splide {
+    position: static;
+}
+
+.splide__track {
+    margin-top: var(--spazio-4);
+}
+
+/* ── Slide: opacità per card inattive ── */
+.splide__slide {
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+}
+
+.splide__slide.is-active {
+    opacity: 1;
+}
+
+/* ── Card progetto ── */
+.progetto--info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spazio-2);
+}
+
+.progetto--titolo {
+    font-size: var(--testo-sottotitolo);
+    font-weight: var(--grassetto-sottotitolo);
+    color: var(--testo);
+}
+
+.progetto--link {
+    font-size: var(--testo-piccolo);
+    color: var(--testo-muto);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--spazio-1);
+    transition: color 0.2s ease;
+}
+
+
+
+.progetto--link:hover {
+    color: var(--testo);
+}
+
+.icona--freccia {
+    transition: transform 0.2s ease;
+}
+
+.progetto--link:hover .icona--freccia {
+    transform: translateX(4px);
+}
+
+
+
+
+/* ── Immagine ── */
+.progetto--immagine {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 3px solid var(--bordo-scuro);
+    
+}
+
+.progetto--immagine img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── Frecce: reset Splide + nostro stile ── */
+.splide__arrows {
+    position: static !important;
+}
+
+.splide__arrow {
+    all: unset;
+    box-sizing: border-box;
+}
+
+.splide__arrow svg {
+    display: none;
+}
+
+.slider--controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spazio-2);
+    margin-top: var(--spazio-4);
+}
+
+.btn--prev,
+.btn--next {
+    display: flex;
+    align-items: center;
+    gap: var(--spazio-1);
+    background: linear-gradient(90deg, var(--bordo-scuro), var(--bordo-scuro));
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    border: 2px solid var(--bordo-scuro);
+    padding: var(--spazio-2) var(--spazio-4);
+    font-size: var(--testo-piccolo);
+    font-weight: var(--grassetto-link);
+    color: var(--testo);
+    cursor: pointer;
+    transition: color 0.3s ease, background-size 0.3s ease;
+    white-space: nowrap;
+    border-radius: 4px;
+}
+
+.btn--prev {
+    background-position: right;
+}
+
+.btn--next {
+    background-position: left;
+}
+
+.btn--prev:hover:not(:disabled),
+.btn--next:hover:not(:disabled) {
+    color: var(--bottone-testo);
+    background-size: 100% 100%;
+}
+
+.btn--prev:disabled,
+.btn--next:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ── Grid Item ── */
+.grid-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.grid-item .linea--separatrice {
+    margin: 0 0 var(--spazio-2) 0;
+}
+
+.grid-item h3 {
+    font-size: var(--testo-sottotitolo);
+    font-weight: var(--grassetto-sottotitolo);
+    color: var(--testo);
+    margin: 0;
+}
+
+.grid-item .paragraph {
+    color: var(--testo-corpo);
+    margin: 0;
+}
+
+/* ============================================
+   GRID ICON - ICONE SERVIZI
+   ============================================ */
+
+.grid-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    object-fit: contain;
+    margin-bottom: var(--spazio-1);
+    
+}
+
+/* ============================================
+   DESKTOP (≥768px)
+   ============================================ */
+
+@media (min-width: 768px) {
+    .grid-icon {
+        width: 100px;
+        height: 100px;
+        
+    }
+}
+
+/* ============================================
+   COME LAVORO - NUMERI
+   ============================================ */
+
+.grid-item {
+    position: relative;
+}
+
+.grid-item--numero {
+    display: block;
+    font-size: var(--testo-grande);
+    font-weight: var(--grassetto-hero);
+    line-height: 1;
+    color: var(--link-testo);
+    opacity: 0.10;
+    margin-bottom: var(--spazio-2);
+    pointer-events: none;
+    user-select: none;
+}
+
+
+
+/* ============================================
+   DESKTOP (≥768px)
+   ============================================ */
+
+@media (min-width: 768px) {
+    .progetto--immagine {
+        aspect-ratio: 16 / 9;
+    }
+
+    .splide__slide {
+        padding: 0;
+    }
+}
+
+/* ============================================
+   TECH TABLE CSS
+   ============================================ */
+
+.tech-table {
+    width: 100%;
+    border: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.tech-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+    padding: var(--spazio-3) 0;
+    border-bottom: 1px solid var(--testo-muto);
+}
+
+.tech-table th {
+    text-align: start;
+    color: var(--testo-corpo);
+    font-weight: var(--grassetto-sottotitolo);
+    font-size: var(--testo-sottotitolo);
+    padding: 0;
+    border: none;
+}
+
+.tech-table td {
+    display: flex;
+    align-items: center;
+    gap: var(--spazio-1);
+    color: var(--testo-muto);
+    font-size: var(--testo-piccolo);
+    padding: 0;
+    border: none;
+}
+
+.tech-table td img.tech-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* ============================================
+   DESKTOP (≥768px)
+   ============================================ */
+
+@media (min-width: 768px) {
+    .tech-table tr {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spazio-4);
+        padding: var(--spazio-3) 0;
+    }
+
+    .tech-table th {
+        width: 30%;
+        flex-shrink: 0;
+    }
+
+    .tech-table td {
+        flex: 1;
+    }
+
+    .tech-table td img.tech-icon {
+        width: 50px;
+        height: 50px;
+    }
+}
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+
+.about--content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-6);
+}
+
+/* ── Foto ── */
+.about--foto-wrapper {
+    width: 100%;
+}
+
+.about--foto {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ── Testo ── */
+.about--testo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-4);
+}
+
+.about--testo .linea--separatrice {
+    margin: 0;
+}
+
+.about--testo .paragraph {
+    margin: 0;
+}
+
+/* ============================================
+   DESKTOP (≥768px)
+   ============================================ */
+
+@media (min-width: 768px) {
+    .about--content {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spazio-8);
+    }
+
+    .about--foto-wrapper {
+        width: 40%;
+        flex-shrink: 0;
+    }
+
+    .about--foto {
+        width: 100%;
+        height: auto;
+        aspect-ratio: unset;
+        object-fit: unset;
+    }
+
+    .about--testo {
+        width: 60%;
+    }
+}
+
+/* ============================================
+   CONTATTI
+   ============================================ */
+
+
+
+/* ============================================
+   HERO ANIMATIONS
+   Un solo keyframe, stesso movimento per tutto.
+   Gli elementi sono visibili di default — l'animazione
+   è un enhancement, non un requisito.
+   ============================================ */
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .hero--letter,
+    .hero--text {
+        display: inline-block;
+        opacity: 0;
+        animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero--letter:first-child      { animation-delay: 0.1s; }
+    .hero--text:nth-child(2)       { animation-delay: 0.22s; }
+    .hero--letter:nth-child(3)     { animation-delay: 0.34s; }
+    .hero--text:nth-child(4)       { animation-delay: 0.46s; }
+
+    .hero--subtitle {
+        opacity: 0;
+        animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.7s;
+    }
+
+    .payoff {
+        opacity: 0;
+        animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.95s;
+    }
+
+    .hero-section-container .btn--cta {
+        opacity: 0;
+        animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 1.2s;
+    }
+
+    .featured-work .section--header {
+        opacity: 0;
+        animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 1.5s;
+    }
+}
+
+
+
+
+
+
+

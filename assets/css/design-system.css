@@ -1,0 +1,344 @@
+/* ============================================
+   DESIGN SYSTEM - Babajaga Portfolio
+   ============================================ */
+
+/* ============================================
+   1. VARIABILI COLORI
+   ============================================ */
+:root {
+    /* Sfondo e testo base */
+    --sfondo: #F8F7F4;
+    --sfondo-alt: #EFEFEC;
+    --testo: #0A0A0A;
+    /* quasi-nero per headline */
+    --testo-corpo: #1A1A1A;
+    /* testo paragrafi */
+    --testo-muto: #6B6B6B;
+    /* descrizioni, meta, label */
+
+    /* Bordi e linee */
+    --bordo: #0A0A0A;
+    /* linee divisorie orizzontali */
+    --bordo-scuro: #0A0A0A;
+    /* bordi bottoni e loghi */
+
+    /* Bottoni */
+    --bottone-sfondo: #0A0A0A;
+    --bottone-testo: #FFFFFF;
+    --link-testo: #8882a0;
+
+    /* Font */
+    --font: var(--theme-font-family);
+
+    /* Hero headline */
+    --testo-grande: clamp(1.8rem, 8vw, 5.5rem);
+    --grassetto-hero: 800;
+    --interlinea-hero: 1.05;
+
+    --testo-subtitle: clamp(1.2rem, 3.5vw, 2.2rem);
+--grassetto-subtitle: 600;
+
+    /* Titoli sezione */
+    --testo-titolo: clamp(1.5rem, 4vw, 4.4rem);
+    --grassetto-titolo: 700;
+    --interlinea-titolo: 1.1;
+
+    /* Payoff */
+    --payoff: clamp(1.1rem, 3vw, 3rem);
+    --grassetto-payoff: 600;
+    --interlinea-payoff: 1;
+
+    /* Link / Navigazione */
+    --testo-link: clamp(1.2rem, 2.5vw, 1.4rem);
+    --grassetto-link: 400;
+
+    /* Sottotitoli card */
+    --testo-sottotitolo: 1.125rem;
+    --grassetto-sottotitolo: 700;
+
+    /* Corpo testo */
+    --testo-base: 1.2rem;
+    --grassetto-base: 400;
+    --interlinea-base: 1.6;
+
+    /* Label / Meta / Navigazione */
+    --testo-piccolo: 0.875rem;
+
+    /* Spaziatura (sistema a 8px) */
+    --spazio-1: 0.5rem;   /*   8px */
+    --spazio-2: 1rem;     /*  16px */
+    --spazio-3: 1.5rem;   /*  24px */
+    --spazio-4: 2rem;     /*  32px */
+    --spazio-6: 3rem;     /*  48px */
+    --spazio-8: 4rem;     /*  64px */
+    --spazio-12: 6rem;    /*  96px */
+    --spazio-16: 8rem;    /* 128px */
+    --spazio-24: 12rem;   /* 192px */
+
+
+    /*Padding*/
+    --padding-sezione: clamp(2rem, 10vw, 4rem);
+    --larghezza--massima:1440px;
+
+}
+
+/* ============================================
+   2. RESET MINIMALE
+   Blocksy gestisce il resto
+   ============================================ */
+   * {
+    touch-action: manipulation;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--sfondo);
+}
+
+img,
+video {
+    max-width: 100%;
+    display: block;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* ============================================
+   3. UTILITIES CONTAINER
+   Segue esattamente il container di Blocksy
+   ============================================ */
+.container {
+    width: var(--theme-container-width);
+    max-width: var(--theme-normal-container-max-width);
+    margin-inline: auto;
+    padding: var(--padding-sezione) 0;
+}
+
+/* ============================================
+   4. UTILITIES SEZIONI
+   ============================================ */
+
+/* HERO - sezione a tutto schermo (MOBILE FIRST) */
+.section--full {
+    min-height: 70vh;
+    min-height: 70dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testo--muto{
+    color: var(--testo-muto);
+}
+
+@media (min-width: 768px) {
+    .section--full {
+        min-height: 70vh;
+        min-height: 70dvh;
+    }
+}
+
+/* ============================================
+   5. UTILITIES SEZIONE TITOLO + NAV PER OGNI INTESTAZIONE
+   ============================================ */
+
+/* MOBILE (default) - senza media query */
+.section--header{
+    width: 100%;
+    display: flex;
+    flex-direction: column;      /* ← Mobile: column */
+    
+    padding-bottom: var(--spazio-4);
+}
+
+/* TABLET+ (≥768px) - override con media query */
+@media (min-width: 768px) {
+    .section--header {
+        flex-direction: row;     /* ← Desktop: row */
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0;
+        padding-bottom: var(--spazio-4);
+    }
+}
+
+
+.section--header h2 {
+    color: var(--link-testo);
+    font-weight: var(--grassetto-titolo);
+}
+/* ============================================
+   5. UTILITIES TIPOGRAFIA
+   ============================================ */
+.main--title {
+    font-size: var(--testo-grande);
+    color: var(--testo);
+    font-weight: var(--grassetto-hero);
+    line-height: var(--interlinea-hero);
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    max-width: 100%;
+}
+
+.hero--span {
+    color: var(--testo-muto);
+}
+.hero--span--accent{
+    color: var(--link-testo);
+}
+
+.hero--subtitle {
+    font-size: var(--testo-subtitle);
+    font-weight: var(--grassetto-subtitle);
+    color: var(--link-testo);
+    line-height: 1.2;
+    max-width: 20ch;
+    margin-top: calc(var(--spazio-1) * -3);
+}
+
+@media (min-width: 1024px) {
+    .hero--subtitle {
+        margin-top: calc(var(--spazio-1) * -6);
+    }
+}
+
+.secondary--title {
+    font-size: var(--testo-titolo);
+    font-weight: var(--grassetto-titolo);
+    line-height: var(--interlinea-titolo);
+}
+
+.payoff {
+    font-family:"Syne Mono", sans-serif;
+    font-size: var(--payoff);
+    font-weight: var(--grassetto-payoff);
+    line-height: var(--interlinea-payoff);
+    width: fit-content;
+    max-width: 45ch;
+    
+}
+
+.paragraph {
+    font-size: var(--testo-base);
+    font-weight: var(--grassetto-base);
+    line-height: var(--interlinea-base);
+    max-width: 65ch;
+}
+
+/* ============================================
+   6. UTILITIES LINEE SEPARATRICI
+   ============================================ */
+.linea--separatrice {
+    max-width: var(--larghezza--massima);
+    width: 100%;
+    height: 1px;
+    margin: 0 auto;
+    background-color: var(--bordo-scuro);
+}
+
+.section--divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--bordo-scuro);
+    margin: clamp(2rem, 5vh, 4rem) 0;
+}
+
+/* ============================================
+   7. UTILITIES BOTTONI
+   ============================================ */
+
+/* btn-link */
+.btn--link {
+    color: var(--link-testo);
+    position: relative;
+    display: inline-block;
+    font-size: var(--testo-link);
+    font-weight: var(--grassetto-link);
+    letter-spacing: 0;
+    text-decoration: none;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.btn--link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--link-testo);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.btn--link:hover {
+    color: var(--testo-muto);
+    letter-spacing: 0.03em;
+}
+
+.btn--link:hover::after {
+    transform: scaleX(1);
+}
+
+/* btn-cta */
+.btn--cta {
+    display: inline-block;
+    width: fit-content;
+    font-size: var(--testo-link);
+    font-weight: var(--grassetto-link);
+    color: var(--testo);
+    padding: var(--spazio-2) var(--spazio-6);
+    border: 2px solid var(--bordo-scuro);
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--bordo-scuro), var(--bordo-scuro));
+    background-size: 0% 100%;
+    background-repeat: no-repeat;
+    background-position: left;
+    transition: color 0.3s ease, background-size 0.3s ease;
+}
+
+.btn--cta:hover {
+    color: var(--bottone-testo);
+    background-size: 100% 100%;
+}
+
+/* ============================================
+   8. UTILITIES GRID
+   ============================================ */
+
+/* Grid 3 colonne desktop, 1 mobile */
+.grid--1 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spazio-6);
+}
+
+@media (min-width: 768px) {
+    .grid--1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.grid-item .paragraph {
+    margin: 0;
+}
+
+@media (min-width: 1024px) {
+    .grid--1 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
