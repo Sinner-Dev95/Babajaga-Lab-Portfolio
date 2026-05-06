@@ -35,6 +35,10 @@ wp-config.php
 # htaccess
 /.htaccess
 
+# Editor / IDE
+.vscode/
+.claude/
+
 # All plugins
 #
 # Note: If you wish to whitelist plugins,
