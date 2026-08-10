@@ -1,56 +1,90 @@
-# Go-Live Checklist
+# Babajaga V2 — Release e go-live checklist
 
-Checklist breve per chiudere il portfolio Babajaga-Lab. Non sostituisce `BABAJAGA_DEPLOY_MASTER_PLAN.md` o `website/.ai/milestones.md`.
+Usare solo dopo il completamento della roadmap in `BABAJAGA_V2.md`. Release candidate, merge su `main` e go-live sono approvazioni distinte.
 
-## P0 - Bloccanti
+## Repository e release
 
-- [ ] Verificare che `.vscode/sftp.json` non sia tracciato o condiviso, senza leggerne/stamparne il contenuto.
-- [ ] Se c'e' dubbio su credenziali FTP/SFTP, ruotarle prima del go-live.
-- [ ] Confermare che non ci siano credenziali, token, API key o dati sensibili nel progetto.
-- [ ] Verificare form contatti end-to-end: invio, ricezione email, messaggi errore/successo.
-- [ ] Linkare Privacy Policy vicino al form o nel footer.
-- [ ] Verificare cookie/privacy se sono presenti CDN, analytics, tracking, captcha o servizi terzi.
-- [ ] Verificare che home, `/progetti/`, singoli progetti e `/#contatti` siano raggiungibili.
-- [ ] Nessun P0 aperto da audit Codex/Claude.
+- [ ] Working tree pulita e branch atteso verificato.
+- [ ] Release candidate revisionata sul branch `redesign/babajaga-v2`.
+- [ ] Diff verso `main` revisionato; nessun file inatteso, segreto o artefatto locale.
+- [ ] Nessuna credenziale, `.env`, `wp-config.php` o configurazione SFTP tracciata.
+- [ ] Commit atomici e messaggi coerenti.
+- [ ] Human review completata.
+- [ ] Audit finale completato, con nessun P0 e nessun P1 non accettato.
+- [ ] Merge su `main` approvato separatamente.
+- [ ] Piano di backup e rollback verificato prima del deploy.
 
-## P1 - Prima del go-live
+## Contenuti e portfolio
 
-- [ ] Copy hero coerente con Marco: personale, concreto, non da agenzia generica.
-- [ ] Servizi allineati a competenze reali e lavori dimostrabili.
-- [ ] Case study con ruolo, obiettivo, stack, scelte e risultato.
-- [ ] Title e meta description definiti sulle pagine principali tramite plugin SEO o configurazione WP.
-- [ ] Heading verificati: un H1 per pagina, ordine coerente.
-- [ ] Alt immagini verificati: informativi dove serve, decorativi vuoti dove duplicano testo.
-- [ ] Focus visibile e navigazione tastiera verificati.
-- [ ] Responsive check su 375px, 768px, 1280px.
-- [ ] Browser check almeno su Chrome desktop/mobile e Safari mobile se disponibile.
-- [ ] Performance immagini e asset verificata: niente risorse inutilmente pesanti.
-- [ ] Nessun P1 non accettato esplicitamente dal PM.
+- [ ] Copy pubblico approvato dal PM; nessun marker tecnico o testo legacy residuo.
+- [ ] Total Femininity, ENPA Torino, Jolly Joker e Lucrezia Stampi verificati nel CMS.
+- [ ] Ogni case study ha ruolo, contesto, contributo, media, stack e risultati solo se verificabili.
+- [ ] Featured image, poster, fallback e ordine progetti verificati.
+- [ ] Alt text informativi o decorativi corretti; nessun duplicato inutile.
+- [ ] Nessun contenuto o media cancellato/migrato senza approvazione.
 
-## P2 - Pianificabili
+## Rotte e WordPress
 
-- [ ] Uniformare microcopy CTA tra home, servizi e portfolio.
-- [ ] Decidere se pagina servizi resta pubblica, entra in nav o resta solo raggiungibile da URL.
-- [ ] Valutare fallback piu' robusto per form se Forminator o ID form non sono disponibili.
-- [ ] Documentare campi ACF portfolio usati davvero.
-- [ ] Valutare self-host font/asset terzi post go-live.
-- [ ] Preparare screenshot finali per archivio interno.
+- [ ] `/`, `/progetti/`, ogni single project, `/servizi/` se mantenuta e `/#contatti` raggiungibili.
+- [ ] Navigation, logo, CTA, anchor e footer verificati.
+- [ ] CPT e permalink funzionanti; flush rewrite rules solo se necessario e approvato.
+- [ ] ACF opzionale: output valido sia con campi presenti sia con fallback.
+- [ ] Parent Blocksy e plugin non modificati direttamente.
+- [ ] `WP_DEBUG` disattivato in produzione e nessun errore PHP/JS visibile.
+- [ ] HTTPS, `siteurl` e `home` corretti.
 
-## Rotte da verificare
+## Responsive brutal QA
 
-- [ ] `/`
-- [ ] `/#contatti`
-- [ ] `/servizi/`
-- [ ] `/progetti/`
-- [ ] ogni singolo progetto portfolio
-- [ ] Privacy Policy
-- [ ] eventuale Cookie Policy
+- [ ] 320 × 568.
+- [ ] 360 × 640.
+- [ ] 375 × 667 — iPhone SE 2020, CRITICAL.
+- [ ] 390 × 844.
+- [ ] 430 × 932.
+- [ ] 768, 834 e 1024 di larghezza.
+- [ ] 1024 × 600 — CRITICAL height stress test.
+- [ ] 1280 × 720 — CRITICAL.
+- [ ] 1366 × 768 — CRITICAL.
+- [ ] 1440 × 900, 1536 × 864 e 1920 × 1080.
+- [ ] 125% browser zoom su small laptop.
+- [ ] 200% zoom accessibility.
+- [ ] Nessun overflow orizzontale, contenuto nascosto o composizione dipendente da altezza enorme.
 
-## Approvazione
+## Accessibilita' e browser
 
-- [ ] Review Codex completata.
-- [ ] Audit Claude completato se richiesto o prima del go-live.
-- [ ] Rischi residui documentati.
-- [ ] PM approva milestone.
-- [ ] PM approva go-live separatamente.
+- [ ] Un H1 per pagina e gerarchia heading coerente.
+- [ ] Landmark, link, button e form semanticamente corretti.
+- [ ] Navigazione tastiera completa, focus visibile e nessun keyboard trap.
+- [ ] Target touch adeguati e menu usabile a 320 × 568.
+- [ ] Contrasto WCAG AA verificato con la palette finale.
+- [ ] `prefers-reduced-motion` mantiene contenuto, gerarchia e azioni comprensibili.
+- [ ] Chrome desktop/mobile, Firefox desktop e Safari mobile verificati quando disponibili.
 
+## Motion e performance
+
+- [ ] Brand intro solo prima visita/sessione, senza attesa artificiale o replay page-to-page.
+- [ ] Hero e contenuto visibili in caso di errore/disabilitazione JavaScript.
+- [ ] Nessun layout shift causato da intro, font o media.
+- [ ] Nessun scroll hijacking o motion che ritarda lettura e azione.
+- [ ] ScrollTrigger, se usato, verificato su resize, zoom, reduced-motion e contenuti dinamici.
+- [ ] Immagini responsive, dimensioni dichiarate, lazy loading sotto la piega e peso adeguato.
+- [ ] Font e script terzi approvati, versionati quando possibile e valutati per privacy/performance.
+- [ ] Nessun CSS/JS legacy o dipendenza inutilizzata nel bundle finale.
+
+## Form, privacy e SEO
+
+- [ ] Form contatti testato end-to-end in staging e produzione: invio, ricezione, errori e successo.
+- [ ] Fallback valido se Forminator o l'ID form non sono disponibili.
+- [ ] Privacy Policy raggiungibile vicino al form o nel footer.
+- [ ] Cookie/consenso verificati per CDN, analytics, tracking, captcha e servizi terzi.
+- [ ] Nessun tracking o script non approvato prima del consenso richiesto.
+- [ ] Title, meta description, canonical, Open Graph, sitemap e robots verificati.
+- [ ] Redirect 301 definiti e testati per ogni URL modificato o rimosso.
+- [ ] Nessun 404 critico o contenuto duplicato noto.
+
+## Go-live
+
+- [ ] Backup staging e produzione completati e ripristinabili.
+- [ ] Procedura di rollback assegnata e verificata.
+- [ ] Deploy approvato separatamente dal PM.
+- [ ] Smoke test post-deploy completato su rotte, form, media, navigation e console.
+- [ ] Monitoraggio iniziale concordato.

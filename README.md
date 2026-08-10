@@ -1,70 +1,43 @@
-# Babajaga-Lab Portfolio
+# Babajaga Lab Portfolio
 
-Tema child WordPress per il portfolio di Marco Marraro / Babajaga-Lab.
+Child theme WordPress/Blocksy per il portfolio di Marco Marraro. Il redesign V2 e' sviluppato sul branch `redesign/babajaga-v2`; `main` resta la baseline stabile.
 
-Obiettivo: arrivare a una prima versione pubblicabile, personale e credibile, con progetti reali, servizi sostenibili rispetto alle competenze dimostrate, privacy/form/SEO di base e una struttura verificabile prima del go-live.
+## Source of truth
 
-## Stato del progetto
+Un agente deve leggere, in questo ordine:
 
-Il progetto e' in fase di chiusura pre go-live. Il riferimento operativo principale e' `BABAJAGA_DEPLOY_MASTER_PLAN.md`, da aggiornare o confermare man mano che i task vengono chiusi.
+1. `AGENTS.md` — workflow, autorita', sicurezza e standard operativi;
+2. `BABAJAGA_V2.md` — target, art direction, architettura, copy/motion policy, responsive matrix e roadmap;
+3. il task corrente approvato;
+4. `GO-LIVE-CHECKLIST.md` solo per release candidate e go-live.
 
-La cartella `website/.ai/` contiene il framework di lavoro per PM, Codex, GLM e Claude.
-
-## Struttura principale
-
-```text
-.
-|-- front-page.php
-|-- archive-portfolio.php
-|-- single-portfolio.php
-|-- page-servizi.php
-|-- functions.php
-|-- style.css
-|-- assets/
-|   |-- css/
-|   |-- inc/
-|   `-- js/
-|-- website/
-|   `-- .ai/
-|-- BABAJAGA_DEPLOY_MASTER_PLAN.md
-|-- BABAJAGA_LAYOUT_SPEC.md
-|-- AGENTS.md
-`-- GO-LIVE-CHECKLIST.md
-```
+La history Git conserva piani, prompt e copy precedenti. Non usarli come regole attive.
 
 ## Stack
 
-- WordPress
-- Blocksy child theme
-- PHP template
-- CSS modulare
-- JavaScript vanilla
-- CPT `portfolio`
-- ACF opzionale per metadati progetto
-- Forminator per form contatti, da verificare prima del go-live
+- WordPress con parent theme Blocksy;
+- PHP template;
+- CSS custom, mobile-first;
+- JavaScript vanilla;
+- CPT `portfolio` con archive e single;
+- ACF opzionale con fallback nativi.
 
-## Pagine/template
+Non e' presente una pipeline npm/composer nel repository.
 
-- Homepage: `front-page.php`
-- Archivio portfolio: `archive-portfolio.php`, URL previsto `/progetti/`
-- Singolo portfolio: `single-portfolio.php`
-- Pagina servizi: `page-servizi.php`
+## File principali
 
-## Workflow
+- `front-page.php` — homepage;
+- `template-parts/home/` — hero e Selected Work correnti;
+- `archive-portfolio.php` — archivio `/progetti/`;
+- `single-portfolio.php` — case study;
+- `page-servizi.php` — pagina servizi legacy;
+- `functions.php` — enqueue e integrazione tema;
+- `assets/inc/cpt-porfolio.php` — CPT portfolio;
+- `assets/css/design-system.css` — foundation CSS corrente, non ancora V2;
+- `assets/css/homepage.css`, `portfolio.css`, `services.css` — stili per superficie;
+- `assets/js/main.js` — configurazione USAL legacy;
+- `assets/js/custom-cursor.js` — cursor legacy/candidate for removal.
 
-Prima di eseguire modifiche:
+## Workflow essenziale
 
-1. leggere `AGENTS.md`;
-2. leggere i documenti rilevanti in `website/.ai/`;
-3. Codex prepara il prompt per GLM o Claude in base al ruolo e allo scope;
-4. far produrre a GLM un piano;
-5. attendere approvazione esplicita del PM;
-6. eseguire solo lo scope approvato;
-7. fare review Codex;
-8. usare Claude per audit di milestone/go-live o rischi.
-
-## Note sicurezza
-
-Non leggere, stampare o copiare `.vscode/sftp.json`.
-
-Se le credenziali FTP/SFTP sono mai state condivise, versionate o caricate, trattarle come compromesse e ruotarle prima del go-live.
+Ogni task termina con QA, report e stop per human review. Commit, push, merge e deploy richiedono istruzioni separate. Per le regole complete leggere `AGENTS.md`.
