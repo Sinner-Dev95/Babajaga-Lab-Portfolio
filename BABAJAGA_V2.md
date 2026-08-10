@@ -8,11 +8,12 @@ Source of truth di prodotto e design per il redesign V2. Le regole operative e d
 - `main` resta stabile.
 - TASK 00 audit: approvato.
 - TASK 01 documentation reset: completed.
-- Nessun nuovo copy, font, palette o design system e' ancora approvato.
+- TASK 02 art direction e homepage blueprint: in human review.
+- Hero V1, font e palette V2 sono approvati; il restante copy e il design system non lo sono ancora.
 
 ## Obiettivo e pubblico
 
-Babajaga V2 presenta Marco come developer con forte sensibilita' design/product, capace di progettare e costruire prodotti digitali reali.
+Babajaga V2 presenta Marco come **WEB DESIGNER & DEVELOPER**, con un approccio autoriale al web in cui design e sviluppo fanno parte dello stesso lavoro. Questo e' un principio interno di positioning, non nuovo copy pubblico.
 
 Pubblico prioritario:
 
@@ -34,7 +35,7 @@ Da reinterpretare:
 - whitespace e ritmo per capitoli;
 - storytelling project-first;
 - composizioni asimmetriche e image scale;
-- micro-label e metadata funzionali;
+- micro-tipografia e informazioni funzionali solo dove realmente necessarie;
 - navigazione minimale;
 - motion e transizioni controllate;
 - final CTA forte.
@@ -46,45 +47,64 @@ Direzione approvata: editorial, minimal, creative developer, high visual confide
 - il sito deve sembrare progettato, non assemblato;
 - la precisione e' la qualita' centrale: il minimalismo non giustifica una composizione generica.
 
-## Art direction da decidere
+### Digital exhibition
 
-Palette, typography, grid, spacing e image system costituiscono un'unica decisione di art direction e vanno approvati insieme prima dell'implementazione del design system.
+Babajaga V2 e' concepito come una piccola **DIGITAL EXHIBITION**. La metafora progettuale e':
 
-Direzione cromatica corrente, non palette definitiva:
+- Hero = identita' dell'autore;
+- Project Gallery = opere;
+- Technologies = strumenti/materiali;
+- Manifesto = autore + museum wall label;
+- Journal / Note = ricerca e pensiero;
+- Final Contact = incontro con l'autore.
 
-- white / off-white;
-- black / ink;
-- graphite / neutral;
-- colore portato soprattutto dai singoli progetti.
+La metafora orienta gerarchia, spazio e ritmo. Non autorizza elementi museali letterali, decorazioni kitsch o UI tematica.
 
-Non fissare HEX finche' non approvati. La palette attuale del sito non e' autorita' V2.
+## Art direction approvata per blueprint
 
-Requisiti typography, senza font approvati:
+La specifica completa è in `BABAJAGA_HOMEPAGE_V2.md`.
 
-- display role forte e riconoscibile;
-- body role estremamente leggibile;
-- forte differenza di scala;
-- gerarchie editoriali e wrapping intenzionale;
-- fluid typography bounded;
-- performance web adeguata.
+- Primary typography: Instrument Sans per display, heading e body.
+- Secondary typography: IBM Plex Mono, limitato a metadata, didascalie e informazioni tecniche/archivistiche.
+- Palette: Warm Paper `#F4F2ED`, Ink `#111111`, Graphite `#343434`, Muted `#74716B`, Hairline `#D8D5CE`, White `#FFFFFF`.
+- Colore portato principalmente dalle opere, senza accent globale aggressivo.
+- Grid editoriale: 12 colonne desktop, 6 tablet, 4 mobile, con offset, asimmetria e full-bleed controllato.
+- Principio centrale: `SPACE IS CONTENT`.
 
-Manrope e Azeret Mono sono legacy, non vincoli.
+Manrope, Azeret Mono e la palette runtime corrente sono legacy, non vincoli V2. L'approvazione della direzione non autorizza installazione font o implementazione del design system.
 
 ## Architettura homepage
 
-Direzione di lavoro approvata, raffinabile prima dell'implementazione:
+La specifica completa e i wireframe sono in `BABAJAGA_HOMEPAGE_V2.md`.
 
-1. Brand intro
-2. Hero
-3. Selected Work
-4. Personal / positioning statement
-5. More Work / archive entry
-6. Capabilities
-7. Process / How I Work
-8. About Marco
-9. Final CTA
+1. Brand intro.
+2. Hero.
+3. Project Gallery.
+4. Technologies / Tools.
+5. Manifesto: portrait + museum wall label + firma opzionale.
+6. Journal / Note.
+7. Final Contact.
+8. Minimal Footer.
 
-Selected Work deve essere il nucleo della pagina. La sezione servizi attuale e la tech stack non migrano nella home V2 nella forma corrente.
+Project Gallery è il nucleo della pagina. Non migrare nella home V2 services grid, capabilities grid, processo in quattro step, logo tech wall, statistiche, testimonial, percentuali, tag progetto o descrizioni lunghe.
+
+### Project Gallery policy
+
+La Gallery usa immagini di dimensioni differenti, grandi campi di whitespace, asimmetria controllata e precisione Swiss. Il visual e' l'elemento principale; il titolo resta molto piccolo rispetto all'opera.
+
+**NO PROJECT TAGS IN HOMEPAGE GALLERY.** Sotto le opere non mostrare stack, categorie, e-commerce, WordPress, development, UX, badge o pill. Il nome del progetto e' sufficiente; l'anno e' opzionale solo se migliora la composizione. Le informazioni tecniche appartengono al case study.
+
+### Technologies / Tools policy
+
+La sezione e' trattata come **TOOLS / MATERIALS**, attraverso typography, spazio e composizione Swiss/editorial. Non deve diventare logo wall, badge, pill, progress bar, percentuali o una junior tech stack section.
+
+Una tecnologia puo' essere presentata come core technology personale solo quando Marco la usa e puo' discuterla con sufficiente autonomia. Node.js ed Express non sono automaticamente core technology: possono essere raccontati nel case study Jolly Joker con il contesto corretto, cioe' architettura/progettazione guidata da Marco e implementazione fortemente AI-assisted. Lista definitiva: `PM REVIEW REQUIRED`.
+
+### Manifesto policy
+
+**MANIFESTO IS NOT AN ABOUT SECTION.** Il concept e': portrait/autoritratto + grande campo vuoto + piccolo museum wall label o interpretive panel.
+
+Su desktop il portrait resta relativamente contenuto, la label stretta e con line length ridotta, mentre gran parte delle 12 colonne puo' rimanere intenzionalmente inutilizzata. Un possibile asset futuro e' la vera firma di Marco digitalizzata in SVG: nessun handwriting font e nessuna firma falsa. Small illustrative element: `OPEN DECISION`. Manifesto copy: `COPY REVIEW REQUIRED`.
 
 ## Sistema progetti
 
@@ -109,14 +129,19 @@ Prima del case study system verificare nel CMS contenuti, media, alt, URL e dati
 
 ## Copy policy
 
-Il copy V2 viene sviluppato e approvato separatamente con il proprietario, prima della homepage architecture definitiva.
+Il solo copy V1 approvato è:
+
+- `WEB DESIGNER & DEVELOPER`;
+- `Il web è un lavoro di design, sviluppo e cura. Per me, anche un po’ d’arte.`
+
+Non riscriverlo durante TASK 02. Tutto il restante copy V2 viene sviluppato e approvato separatamente con il proprietario.
 
 Codex non genera autonomamente:
 
 - hero headline o slogan;
-- positioning e about;
+- positioning e manifesto;
 - descrizioni progetto;
-- capabilities e process copy;
+- copy delle sezioni non ancora approvate;
 - CTA, claim o risultati.
 
 Se il copy manca, attendere oppure usare marker tecnici inequivocabili, mai testo che possa sembrare finale.
@@ -133,13 +158,9 @@ L'AI e Codex fanno parte del workflow, ma non diventano gimmick, badge, headline
 
 ## Motion system
 
-Ordine decisionale:
+La source of truth dettagliata è `BABAJAGA_GSAP.md`.
 
-1. layout e design;
-2. CSS;
-3. GSAP solo quando CSS non raggiunge qualita' equivalente.
-
-GSAP puo' essere valutato per brand intro, image reveal sofisticati, transizioni Selected Work e storytelling scroll realmente utile. Preferire timeline coordinate a delay sparsi, `transform`/`opacity` a proprieta' di layout, `gsap.matchMedia()` per condizioni responsive/reduced-motion e cleanup esplicito.
+Il layout statico deve essere eccellente; GSAP è uno strumento di art direction di prima classe per intro, hero, reveal delle opere, transizioni di capitolo e storytelling scroll realmente utile. CSS resta responsabile di hover, focus, hairline e transizioni semplici. Preferire timeline coordinate a delay sparsi, `transform`/`opacity` a proprieta' di layout, `gsap.matchMedia()` per condizioni responsive/reduced-motion e cleanup esplicito.
 
 Non usare GSAP per hover semplici, link, normali opacity transition, card standard o layout.
 
@@ -205,22 +226,37 @@ Principi obbligatori:
 - collapse content-driven;
 - typography fluid ma bounded.
 
+## Architettura multilingue
+
+- Master language: italiano.
+- Secondary languages: English, French, Spanish.
+- Copy workflow: `IT approved → EN editorial adaptation → FR editorial adaptation → ES editorial adaptation`.
+- Le versioni secondarie sono adattamenti editoriali, non traduzioni letterali automatiche.
+- Infrastruttura pianificata: WordPress single-site + Polylang infrastructure layer + custom Babajaga language switcher.
+- Polylang non determina il visual design frontend.
+- Il design deve essere verificato con copy reale IT/EN/FR/ES.
+
+Nessuna installazione di Polylang o altra modifica runtime e' autorizzata da TASK 02.
+
 ## Roadmap approvata
 
 1. Git/GitHub safety — completato.
-2. Documentation triage e V2 source of truth — TASK 01 — completato.
-3. Art direction V2: reference, font, palette, grid, spacing, image system e motion principles.
-4. Copy workshop con il proprietario: hero, positioning, project labels, capabilities, process, about e CTA.
-5. Homepage architecture definitiva con copy reale.
-6. Design system V2.
-7. Hero + Selected Work.
-8. Brand intro GSAP collegata alla hero.
-9. Resto homepage.
-10. Case study system.
-11. Navigation + footer.
-12. Responsive brutal QA sulla matrice completa, 125% e 200%.
-13. A11y + performance + motion QA.
-14. Pulizia definitiva di dead code/runtime legacy residuo.
-15. Release candidate → review → approvazione → merge `main`.
+2. Documentation reset — TASK 01 — completato.
+3. Art Direction + Homepage Blueprint + Motion System — TASK 02 — in human review.
+4. Copy Workshop: Technologies microcopy se necessaria, Manifesto, Journal naming/microcopy, Final Contact e navigation.
+5. Design System V2.
+6. Brand Intro + Hero static foundation.
+7. Hero GSAP choreography.
+8. Project Gallery.
+9. Technologies / Tools.
+10. Manifesto.
+11. Journal / Note.
+12. Final Contact + Footer + Navigation.
+13. Case Study System.
+14. Multilingual integration.
+15. Responsive brutal QA sulla matrice completa, 125% e 200%.
+16. Accessibility + Performance + Motion QA.
+17. Legacy runtime/dead-code cleanup.
+18. Release candidate → review → approvazione → merge `main`.
 
 Non iniziare una fase successiva senza chiusura e approvazione della precedente. Nessun merge o release e' implicito.

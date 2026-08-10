@@ -2,7 +2,7 @@
 
 Questo file e' la principale source of truth operativa del repository.
 
-Per obiettivi, art direction, architettura, responsive matrix e roadmap del redesign leggere anche `BABAJAGA_V2.md`. Per il rilascio usare `GO-LIVE-CHECKLIST.md`. In caso di conflitto prevale, nell'ordine: richiesta corrente approvata dal PM, questo file, `BABAJAGA_V2.md`, `README.md`, `GO-LIVE-CHECKLIST.md`.
+Per obiettivi e roadmap leggere `BABAJAGA_V2.md`; per homepage e motion leggere rispettivamente `BABAJAGA_HOMEPAGE_V2.md` e `BABAJAGA_GSAP.md`. Per il rilascio usare `GO-LIVE-CHECKLIST.md`. In caso di conflitto prevale, nell'ordine: richiesta corrente approvata dal PM, questo file, `BABAJAGA_V2.md`, le specifiche V2 di superficie, `README.md`, `GO-LIVE-CHECKLIST.md`.
 
 ## Progetto
 

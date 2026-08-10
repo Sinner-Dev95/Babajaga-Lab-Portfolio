@@ -8,8 +8,10 @@ Un agente deve leggere, in questo ordine:
 
 1. `AGENTS.md` — workflow, autorita', sicurezza e standard operativi;
 2. `BABAJAGA_V2.md` — target, art direction, architettura, copy/motion policy, responsive matrix e roadmap;
-3. il task corrente approvato;
-4. `GO-LIVE-CHECKLIST.md` solo per release candidate e go-live.
+3. `BABAJAGA_HOMEPAGE_V2.md` — blueprint approvabile di homepage, griglia, gallery, spazi e responsive;
+4. `BABAJAGA_GSAP.md` — source of truth del motion system V2;
+5. il task corrente approvato;
+6. `GO-LIVE-CHECKLIST.md` solo per release candidate e go-live.
 
 La history Git conserva piani, prompt e copy precedenti. Non usarli come regole attive.
 
