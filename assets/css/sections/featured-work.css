@@ -1,0 +1,416 @@
+/* sections/featured-work.css */
+/* ============================================
+   PROJECT WALL - Editoriale light (Floyd Miles style)
+   Scope: solo sezione Featured Work di front-page.php.
+   Token ereditati da design-system.css.
+   ============================================ */
+
+/* ============================================
+   1. SECTION - Light mode
+   ============================================ */
+.featured-work {
+    background: var(--sfondo);
+    color: var(--testo);
+    padding-block: clamp(var(--spazio-8), 8vw, var(--spazio-12));
+}
+
+/* ============================================
+   1b. FULL-WIDTH EDITORIALE
+   Override locale di .container globale (specificita' .featured-work ... > .container).
+   Esce dal container stretto: padding laterale minimo, immagini protagoniste.
+   Non modifica il .container globale (rispetta altre sezioni).
+   ============================================ */
+.featured-work .featured-work-container.container {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+}
+
+/* ============================================
+   2. HEADER - Micro-label editoriale
+   H2 semantico stilizzato come eyebrow minimale.
+   ============================================ */
+.project-wall__header {
+    margin-bottom: clamp(var(--spazio-6), 5vw, var(--spazio-8));
+}
+
+.project-wall__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--testo-muto);
+}
+
+/* Accento ruggine: pallino (&bull;) come micro-firma cromatica */
+.project-wall__eyebrow span:first-child {
+    color: var(--accento);
+}
+
+/* ============================================
+   3. GRID - Full-width editoriale (CSS Grid a 12 colonne)
+   Mobile (<768px): 1 colonna (tutti span 12).
+   Tablet (768-1023px): 2 colonne regolari + anti-orfano per N dispari (vedi 3b).
+   Desktop (>=1024px): pattern editoriale robusto (nessuna colonna vuota).
+     - N=1: 12
+     - N=2: 7+5
+     - N=3: 4+4+4 (3 colonne uguali, NO banner)
+     - N=4: 7+5 | 6+6
+     - N=5: 7+5 | 4+4+4
+   ============================================ */
+.project-wall {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(var(--spazio-3), 2vw, var(--spazio-6));
+}
+
+/* Mobile: tutti gli item span 12 (1 colonna effettiva) */
+.project-wall__item {
+    grid-column: span 12;
+}
+
+/* Tablet: 2 colonne regolari per stabilita' con qualsiasi numero di item */
+@media (min-width: 768px) {
+    .project-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(var(--spazio-4), 3vw, var(--spazio-6));
+    }
+
+    .project-wall__item {
+        grid-column: span 1;
+    }
+}
+
+/* Desktop: grid a 12 colonne con pattern editoriale robusto (1-5 progetti).
+   Pattern base: item1=7, item2=5, item3+=4.
+   Override via .project-wall--count-N per chiudere ogni riga senza colonne vuote. */
+@media (min-width: 1024px) {
+    .project-wall {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: clamp(var(--spazio-3), 2vw, var(--spazio-6));
+    }
+
+    /* Primo progetto: 7/12 (grande, editoriale) */
+    .project-wall__item:nth-child(1) {
+        grid-column: span 7;
+    }
+
+    /* Secondo progetto: 5/12 (medio, a fianco del primo) */
+    .project-wall__item:nth-child(2) {
+        grid-column: span 5;
+    }
+
+    /* Progetti successivi (3+): 4/12 ciascuno */
+    .project-wall__item:nth-child(n + 3) {
+        grid-column: span 4;
+    }
+
+    /* N=1: unico progetto full-width (no 5 colonne vuote a destra). */
+    .project-wall--count-1 .project-wall__item:nth-child(1) {
+        grid-column: span 12;
+    }
+
+    /* N=3: tre colonne uguali 4/4/4 (no banner full-width, scelta editoriale). */
+    .project-wall--count-3 .project-wall__item:nth-child(1),
+    .project-wall--count-3 .project-wall__item:nth-child(2),
+    .project-wall--count-3 .project-wall__item:nth-child(3) {
+        grid-column: span 4;
+    }
+
+    /* N=4: riga 2 bilanciata 6+6 (no 4 colonne vuote a destra). */
+    .project-wall--count-4 .project-wall__item:nth-child(3),
+    .project-wall--count-4 .project-wall__item:nth-child(4) {
+        grid-column: span 6;
+    }
+}
+
+/* ============================================
+   3b. TABLET (768-1023px) - Anti-orfano per N dispari
+   Sulla grid 2col un item singolo a mezza larghezza risulta orfano.
+   N dispari (1, 3, 5): ultimo (o unico) item va full-width (span 2).
+   N pari (2, 4): restano a coppie, gia' bilanciati.
+   ============================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .project-wall--count-1 .project-wall__item,
+    .project-wall--count-3 .project-wall__item:last-child,
+    .project-wall--count-5 .project-wall__item:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* ============================================
+   3c. MOBILE PRESENCE (<768px)
+   Su mobile le card progetto risultano piccole e poco premium:
+   - Container piu' immersivo (padding laterale ridotto -> immagini edge-to-edge).
+   - row-gap piu' ampio: ogni progetto = blocco editoriale, non lista compressa.
+   - Caption piu' intenzionale: titolo manifesto, meta leggibile.
+   Scope: solo <768px. Non tocca aspect-ratio, object-fit, border 2px, USAL.
+   ============================================ */
+@media (max-width: 767px) {
+    /* Container immersivo: padding laterale --spazio-1 (0.5rem).
+       --spazio-2 (1rem) non produceva guadagno reale perché il clamp su mobile
+       valeva già 1rem. --spazio-1 porta le immagini davvero più larghe, senza
+       andare full-bleed totale. */
+    .featured-work .featured-work-container.container {
+        padding-inline: var(--spazio-1);
+    }
+
+    /* Respiro verticale tra progetti: blocco editoriale, non card da archivio. */
+    .project-wall {
+        row-gap: var(--spazio-6);
+    }
+
+    /* Titolo piu' presente (manifesto) con line-height stretto. */
+    .project-wall__title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        line-height: 1.05;
+    }
+
+    /* Meta piu' leggibile: --testo-piccolo (0.875rem, era 0.8125rem). */
+    .project-wall__meta {
+        font-size: var(--testo-piccolo);
+    }
+}
+
+/* ============================================
+   4. PROJECT ITEM - Card cliccabile
+   ============================================ */
+.project-wall__item {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-wall__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Focus-visible esplicito (richiesto da PM, non affidarsi solo ai globali) */
+.project-wall__link:focus-visible {
+    outline: 2px solid var(--accento);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* ============================================
+   5. MEDIA - Aspect-ratio asimmetrici per Schema B
+   Primo progetto (full-width): 16/9 (hero orizzontale).
+   Altri progetti: 4/3 (compatti).
+   ============================================ */
+.project-wall__media {
+    margin-bottom: var(--spazio-3);
+    /* USAL reveal: overflow + will-change per animazione fluida (line-[o+0 ty+12 s+0.96]) */
+    overflow: hidden;
+    will-change: transform, opacity;
+}
+
+.project-wall__image-wrap {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--sfondo-alt);
+    border: 2px solid var(--bordo-soft);
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+.project-wall__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+/* Hover scale su immagine (desktop, reduced-motion guard) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .project-wall__link:hover .project-wall__image {
+        transform: scale(1.02);
+    }
+}
+
+/* ============================================
+   5d. HOVER FRAME PREMIUM (desktop hover-capable)
+   Colora il border esistente del wrapper in ruggine all'hover.
+   Approccio border-color (no box-shadow inset): niente doppio bordo,
+   niente layout shift, coesiste con hover scale immagine (border su wrap,
+   scale sul figlio). Scope: hover + focus-visible (accessibilita' tastiera).
+   ============================================ */
+@media (hover: hover) and (pointer: fine) {
+    .project-wall__link:hover .project-wall__image-wrap,
+    .project-wall__link:focus-visible .project-wall__image-wrap {
+        border-color: var(--accento);
+    }
+}
+
+/* ============================================
+   5b. ASPECT-RATIO UNIFORME
+   Tutti gli item a 4/3 (valore base riga 105, ereditato senza override).
+   Logica 16/9 del primo progetto rimossa: ora e' 7/12 wide e 4/3 regge bene il crop.
+   Coerenza editoriale > singola eccezione verticale.
+   ============================================ */
+
+/* ============================================
+   5c. RHYTHM RIGA INFERIORE (solo 5 progetti, desktop)
+   Pattern [alto][basso][alto] sulla seconda riga 4/4/4.
+   Scope: .project-wall--count-5 evita side-effect su layout con N!=5
+   (in particolare il fallback last-child:nth-child(3) span-12 su 3 progetti).
+   Aspect-ratio applicato al wrapper immagine, non all'item (no side-effect flexbox).
+   ============================================ */
+@media (min-width: 1024px) {
+    .project-wall--count-5 .project-wall__item:nth-child(3) .project-wall__image-wrap,
+    .project-wall--count-5 .project-wall__item:nth-child(5) .project-wall__image-wrap {
+        aspect-ratio: 4 / 5;
+    }
+
+    .project-wall--count-5 .project-wall__item:nth-child(4) .project-wall__image-wrap {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* ============================================
+   6. CAPTION - Titolo + meta minimale
+   ============================================ */
+.project-wall__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.project-wall__title {
+    font-family: var(--font-body);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.2;
+    margin: 0;
+    color: var(--testo);
+    text-wrap: balance;
+    transition: color 0.3s ease;
+}
+
+.project-wall__link:hover .project-wall__title {
+    color: var(--accento);
+}
+
+.project-wall__meta {
+    font-family: var(--font-accent);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--testo-muto);
+    letter-spacing: 0.02em;
+    margin: 0;
+}
+
+@media (min-width: 1440px) {
+    .project-wall__caption {
+        max-width: 42rem;
+    }
+
+    /* Caption del primo progetto: stessa larghezza colonne pari */
+    .project-wall__item:first-child .project-wall__caption {
+        max-width: calc(50% - clamp(var(--spazio-4), 3vw, var(--spazio-6)));
+    }
+}
+
+/* ============================================
+   7. EDITORIAL COVER - Fallback light (riutilizzabile)
+   ============================================ */
+.editorial-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--sfondo-alt);
+    border: 1px solid var(--bordo-soft);
+    border-radius: 4px;
+    padding: var(--spazio-4);
+    text-align: center;
+    gap: var(--spazio-1);
+}
+
+.editorial-cover__title {
+    font-size: var(--testo-sottotitolo);
+    font-weight: var(--grassetto-sottotitolo);
+    color: var(--testo);
+}
+
+.editorial-cover__label {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    color: var(--testo-muto);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ============================================
+   8. FOOTER - CTA testuale (no bottone)
+   ============================================ */
+.project-wall__footer {
+    margin-top: clamp(var(--spazio-6), 5vw, var(--spazio-8));
+    display: flex;
+    justify-content: flex-start;
+}
+
+@media (min-width: 768px) {
+    .project-wall__footer {
+        justify-content: flex-end;
+    }
+}
+
+.project-wall__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-body);
+    font-size: var(--testo-piccolo);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accento);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--accento);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.project-wall__cta:hover,
+.project-wall__cta:focus-visible {
+    color: var(--accento-hover);
+    border-bottom-color: var(--accento-hover);
+}
+
+.project-wall__cta:focus-visible {
+    outline: 2px solid var(--accento);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* ============================================
+   9. EMPTY STATE
+   ============================================ */
+.project-wall__empty {
+    padding: var(--spazio-8) 0;
+    text-align: center;
+}
+
+/* ============================================
+   10. REDUCED MOTION SAFEGUARD
+   USAL gestisce gia' il comportamento generale, ma questo safeguard evita
+   transizioni custom fastidiose su media/image/image-wrap quando l'utente
+   richiede motion ridotto (accessibilita').
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .project-wall__media,
+    .project-wall__image,
+    .project-wall__image-wrap {
+        transition: none;
+        transform: none;
+    }
+}

@@ -1,0 +1,924 @@
+/* ============================================
+   PORTFOLIO - Archive & Single
+   Babajaga Lab - CSS dedicato
+   ============================================ */
+
+/* ============================================
+   0. EDITORIAL COVER - Base standalone
+   (Non dipende da featured-work.css)
+   ============================================ */
+.editorial-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--spazio-2, 0.5rem);
+    padding: var(--spazio-6, 2.5rem);
+    text-align: center;
+    aspect-ratio: 16 / 10;
+    background: var(--sfondo-alt, #F0EFEB);
+    border: 1px solid var(--bordo-soft, #DDD9D0);
+    border-radius: 4px;
+}
+
+.editorial-cover__title {
+    font-family: var(--font-display, inherit);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+    color: var(--testo, #0A0A0A);
+    line-height: 1.2;
+    max-width: 20ch;
+}
+
+.editorial-cover__label {
+    font-family: var(--font-accent, inherit);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--testo-muto, #6B6B6B);
+}
+
+/* ============================================
+   1. ARCHIVE HERO - Pagina /progetti/
+   ============================================ */
+.archive-hero {
+    background: var(--sfondo);
+}
+
+.archive-hero .container {
+    padding-top: var(--spazio-8);
+    padding-bottom: var(--spazio-6);
+}
+
+.archive-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.archive-hero__rule {
+    width: clamp(48px, 8vw, 96px);
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0 0 var(--spazio-2) 0;
+}
+
+.archive-hero__eyebrow {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--testo-muto);
+    margin: 0;
+}
+
+/* Pallino ruggine allineato agli altri kicker (home/featured-work) */
+.archive-hero__eyebrow span:first-child {
+    color: var(--accento);
+}
+
+.archive-hero__title {
+    font-family: var(--font-display);
+    font-size: var(--testo-titolo);
+    font-weight: var(--grassetto-titolo);
+    line-height: var(--interlinea-titolo);
+    color: var(--testo);
+    margin: 0;
+}
+
+/* Fix: subtitle non compete con h1 */
+.archive-hero__subtitle {
+    font-family: var(--font-accent);
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    font-weight: var(--grassetto-base);
+    line-height: 1.55;
+    color: var(--testo-muto);
+    max-width: 48ch;
+    margin: var(--spazio-1) 0 0 0;
+}
+
+/* ============================================
+   2. ARCHIVE GRID - Lista progetti
+   ============================================ */
+.archive-projects {
+    background: var(--sfondo);
+}
+
+.archive-projects .container {
+    padding-top: 0;
+    padding-bottom: var(--spazio-12);
+}
+
+.archive-projects__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spazio-6);
+}
+
+/* -- Card progetto -- */
+.archive-project {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.archive-project a {
+    text-decoration: none;
+    display: block;
+}
+
+/* -- Visual -- */
+.archive-project__visual {
+    border: 1px solid var(--bordo-soft);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--sfondo-alt);
+}
+
+.archive-project__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+/* -- Content -- */
+.archive-project__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-1);
+}
+
+.archive-project__title {
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.15;
+    color: var(--testo);
+    margin: 0;
+    text-wrap: balance;
+}
+
+.archive-project a:hover .archive-project__title {
+    color: var(--accento);
+}
+
+.archive-project__meta {
+    font-family: var(--font-accent);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--testo-muto);
+    letter-spacing: 0.02em;
+    margin: 0;
+}
+
+/* -- Archive chips (slash separator, max 4) -- */
+.archive-project__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0;
+    margin-top: 0.125rem;
+}
+
+.archive-project__chip {
+    font-family: var(--font-accent);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--testo-corpo);
+    letter-spacing: 0.02em;
+}
+
+.archive-project__chip:not(:last-child)::after {
+    content: ' / ';
+}
+
+.archive-project__summary {
+    font-size: 0.95rem;
+    color: var(--testo-corpo);
+    line-height: 1.5;
+    max-width: 50ch;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+/* -- Empty state -- */
+.archive-projects__empty {
+    padding: var(--spazio-8) 0;
+    text-align: center;
+}
+
+/* ============================================
+   3. ARCHIVE CTA BAND - Dark collaboration
+   ============================================ */
+.archive-cta-band {
+    background: var(--bordo-forte);
+    color: var(--sfondo);
+}
+
+.archive-cta-band .container {
+    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.archive-cta-band__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-4);
+}
+
+.archive-cta-band__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    font-weight: var(--grassetto-titolo);
+    line-height: var(--interlinea-titolo);
+    color: var(--sfondo);
+    margin: 0;
+    text-wrap: balance;
+}
+
+.archive-cta-band__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-4);
+}
+
+.archive-cta-band__text {
+    font-size: 1rem;
+    color: var(--sfondo-alt);
+    line-height: 1.6;
+    max-width: 48ch;
+    margin: 0;
+}
+
+/* CTA: btn--cta btn--cta--on-dark gestisce visual. Qui solo layout. */
+.archive-cta-band__cta {
+    width: 100%;
+}
+
+/* ============================================
+   4. SINGLE HERO - Hero progetto (light editoriale)
+   ============================================ */
+.single-project-hero {
+    background: var(--sfondo);
+    color: var(--testo);
+}
+
+.single-project-hero .container {
+    padding-top: var(--spazio-12);
+    padding-bottom: var(--spazio-6);
+}
+
+.single-project-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.single-project-hero__rule {
+    width: clamp(48px, 8vw, 96px);
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0 0 var(--spazio-2) 0;
+}
+
+.single-project-hero__eyebrow {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--testo-muto);
+    margin: 0;
+}
+
+/* Pallino ruggine allineato agli altri kicker */
+.single-project-hero__eyebrow span:first-child {
+    color: var(--accento);
+}
+
+.single-project-hero__title {
+    font-family: var(--font-display);
+    font-size: var(--testo-titolo);
+    font-weight: var(--grassetto-titolo);
+    line-height: var(--interlinea-titolo);
+    color: var(--testo);
+    margin: 0;
+    text-wrap: balance;
+}
+
+.single-project-hero__summary {
+    font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+    color: var(--testo-corpo);
+    line-height: 1.55;
+    max-width: 55ch;
+    margin: 0;
+}
+
+/* Link live: sobrio, accent underline (non bottone) */
+.single-project-hero__live {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accento);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.125rem;
+    align-self: flex-start;
+    margin-top: var(--spazio-3);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.single-project-hero__live:hover {
+    color: var(--accento-hover);
+}
+
+.single-project-hero__live span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.single-project-hero__live:hover span {
+    transform: translateX(0.25rem);
+}
+
+.single-project-hero__live:focus-visible {
+    outline: 2px solid var(--accento);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   5. SINGLE POSTER - Immagine grande (light)
+   ============================================ */
+.single-project-poster {
+    background: var(--sfondo);
+}
+
+.single-project-poster .container {
+    padding-top: 0;
+    padding-bottom: var(--spazio-8);
+}
+
+.single-project-poster__wrap {
+    border: 2px solid var(--bordo-soft);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--sfondo-alt);
+}
+
+.single-project-poster__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* -- Editorial cover scoped light -- */
+.single-project-poster .editorial-cover {
+    background: var(--sfondo-alt);
+    border: 1px solid var(--bordo-soft);
+}
+
+.single-project-poster .editorial-cover__title {
+    color: var(--testo);
+}
+
+.single-project-poster .editorial-cover__label {
+    color: var(--testo-muto);
+}
+
+/* ============================================
+   6. SINGLE DETAILS - Grid info progetto
+   ============================================ */
+.project-details {
+    background: var(--sfondo);
+}
+
+.project-details .container {
+    padding-top: var(--spazio-6);
+    padding-bottom: var(--spazio-6);
+}
+
+.project-details__divider {
+    width: 100%;
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0 0 var(--spazio-6) 0;
+}
+
+.project-details__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spazio-4);
+}
+
+.project-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.project-detail__label {
+    font-family: var(--font-accent);
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--testo-muto);
+}
+
+.project-detail__value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--testo-corpo);
+    line-height: 1.5;
+}
+
+/* -- Palette swatches con bordo per visibilita su sfondo bianco -- */
+.project-detail__palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    align-items: center;
+}
+
+.project-detail__swatch {
+    width: clamp(36px, 4vw, 56px);
+    height: 8px;
+    border-radius: 1px;
+    flex-shrink: 0;
+    border: 1px solid rgba(15, 15, 15, 0.18);
+}
+
+/* -- Focus list (stesso stile featured-work) -- */
+.project-detail__focus {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.project-detail__focus li {
+    font-family: var(--font-accent);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--testo-corpo);
+    padding-left: 0.625rem;
+    border-left: 2px solid var(--accento);
+}
+
+/* -- Stack chips light -- */
+.project-detail__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0;
+}
+
+.project-detail__chip {
+    font-family: var(--font-accent);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--testo-corpo);
+    letter-spacing: 0.02em;
+}
+
+.project-detail__chip:not(:last-child)::after {
+    content: ' / ';
+}
+
+/* ============================================
+   7. SINGLE CONTENT - Contenuto editor / fallback
+   ============================================ */
+.project-content {
+    background: var(--sfondo);
+}
+
+.project-content .container {
+    padding-top: 0;
+    padding-bottom: var(--spazio-8);
+}
+
+.project-content__divider {
+    width: 100%;
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0 0 var(--spazio-6) 0;
+}
+
+.project-content__body {
+    max-width: 65ch;
+}
+
+.project-content__body p {
+    font-size: var(--testo-card);
+    line-height: var(--interlinea-base);
+    color: var(--testo-corpo);
+    margin: 0 0 var(--spazio-3) 0;
+}
+
+.project-content__body p:last-child {
+    margin-bottom: 0;
+}
+
+/* -- Content headings -- */
+.project-content__body h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.2;
+    color: var(--testo);
+    margin: var(--spazio-6) 0 var(--spazio-2) 0;
+}
+
+.project-content__body h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--testo);
+    margin: var(--spazio-4) 0 var(--spazio-2) 0;
+}
+
+/* -- Content lists -- */
+.project-content__body ul,
+.project-content__body ol {
+    padding-left: 1.25rem;
+    margin: 0 0 var(--spazio-3) 0;
+}
+
+.project-content__body ul {
+    list-style: disc;
+}
+
+.project-content__body ol {
+    list-style: decimal;
+}
+
+.project-content__body li {
+    font-size: var(--testo-card);
+    line-height: var(--interlinea-base);
+    color: var(--testo-corpo);
+    margin-bottom: 0.25rem;
+}
+
+/* -- Content images & figures -- */
+.project-content__body figure {
+    margin: var(--spazio-4) 0;
+}
+
+.project-content__body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.project-content__body figcaption {
+    font-family: var(--font-accent);
+    font-size: 0.8125rem;
+    color: var(--testo-muto);
+    margin-top: var(--spazio-1);
+    text-align: center;
+}
+
+/* -- Gutenberg blocks -- */
+.project-content__body .wp-block-image {
+    margin: var(--spazio-4) 0;
+}
+
+.project-content__body .wp-block-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.project-content__body .wp-block-gallery {
+    display: grid;
+    gap: var(--spazio-2);
+    margin: var(--spazio-4) 0;
+}
+
+.project-content__body .wp-block-gallery .blocks-gallery-item {
+    margin: 0;
+}
+
+.project-content__body .wp-block-gallery img {
+    border-radius: 4px;
+    width: 100%;
+    height: auto;
+}
+
+/* -- Blockquote -- */
+.project-content__body blockquote {
+    border-left: 2px solid var(--accento);
+    padding-left: var(--spazio-3);
+    margin: var(--spazio-4) 0;
+    font-style: italic;
+    color: var(--testo-muto);
+}
+
+.project-content__body blockquote p {
+    font-style: italic;
+    color: var(--testo-muto);
+}
+
+/* -- Fallback sections -- */
+.project-content__fallback {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-6);
+}
+
+.project-content__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.project-content__section-title {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accento);
+    margin: 0;
+}
+
+.project-content__section-body {
+    font-size: var(--testo-card);
+    line-height: var(--interlinea-base);
+    color: var(--testo-corpo);
+    max-width: 60ch;
+    margin: 0;
+}
+
+/* ============================================
+   8. SINGLE CTA BAND - Chiusura progetto (light sobria)
+   ============================================ */
+.project-cta-band {
+    background: var(--sfondo-alt);
+    color: var(--testo);
+}
+
+.project-cta-band .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spazio-4);
+    text-align: center;
+    padding-top: var(--spazio-8);
+    padding-bottom: var(--spazio-8);
+}
+
+.project-cta-band__title {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: var(--grassetto-sottotitolo);
+    color: var(--testo);
+    margin: 0;
+}
+
+.project-cta-band__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+    width: 100%;
+    align-items: center;
+}
+
+/* Link styling autonomo (senza btn--cta globale) */
+.project-cta-band__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-family: var(--font-accent);
+    font-size: 0.9375rem;
+    line-height: 1;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-cta-band__link--primary,
+.project-cta-band__link--live {
+    width: 100%;
+    max-width: 18rem;
+    border: 1px solid var(--accento);
+    color: var(--accento);
+}
+
+.project-cta-band__link--primary:hover,
+.project-cta-band__link--live:hover {
+    background: var(--accento);
+    color: var(--sfondo);
+}
+
+.project-cta-band__link--primary:focus-visible,
+.project-cta-band__link--live:focus-visible {
+    outline: 2px solid var(--accento);
+    outline-offset: 2px;
+}
+
+.project-cta-band__link--secondary {
+    width: auto;
+    color: var(--testo-muto);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid transparent;
+}
+
+.project-cta-band__link--secondary:hover {
+    color: var(--testo);
+    border-bottom-color: currentColor;
+}
+
+.project-cta-band__link--secondary:focus-visible {
+    outline: 2px solid var(--accento);
+    outline-offset: 2px;
+}
+
+/* Arrow animation */
+.project-cta-band__link span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.project-cta-band__link:hover span {
+    transform: translateX(0.25rem);
+}
+
+/* ============================================
+   9. PAGINAZIONE ARCHIVIO
+   ============================================ */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spazio-2);
+    padding-top: var(--spazio-6);
+    padding-bottom: var(--spazio-4);
+    font-family: var(--font-accent);
+    font-size: 0.875rem;
+}
+
+.nav-links .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0 var(--spazio-2);
+    text-decoration: none;
+    color: var(--testo-corpo);
+    border: 1px solid var(--bordo-soft);
+    border-radius: 2px;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-links .page-numbers:hover {
+    color: var(--sfondo);
+    background-color: var(--bordo-forte);
+    border-color: var(--bordo-forte);
+}
+
+.nav-links .page-numbers.current {
+    color: var(--sfondo);
+    background-color: var(--bordo-forte);
+    border-color: var(--bordo-forte);
+    font-weight: 600;
+}
+
+.nav-links .page-numbers.dots {
+    border: 0;
+    min-width: auto;
+    color: var(--testo-muto);
+}
+
+.nav-links .page-numbers.dots:hover {
+    background-color: transparent;
+    color: var(--testo-muto);
+}
+
+/* ============================================
+   10. FOCUS VISIBLE - Accessibilita
+   ============================================ */
+.archive-projects a:focus-visible,
+.project-cta-band a:focus-visible,
+.project-cta-band__link:focus-visible {
+    outline: 2px solid var(--accento);
+    outline-offset: 2px;
+}
+
+.single-project-hero a:focus-visible {
+    outline-color: var(--accento);
+}
+
+/* ============================================
+   11. RESPONSIVE - Tablet (>=768px)
+   ============================================ */
+@media (min-width: 768px) {
+
+    /* Archive: 2 colonne */
+    .archive-projects__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--spazio-6);
+    }
+
+    /* Link live: resta link sobrio su tablet, niente width da bottone */
+    .single-project-hero__live {
+        width: auto;
+        align-self: flex-start;
+    }
+
+    /* -- Archive CTA band grid -- */
+    .archive-cta-band__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: var(--spazio-6);
+        align-items: center;
+    }
+
+    .archive-cta-band__cta {
+        width: auto;
+        align-self: flex-start;
+    }
+
+    /* -- Details grid 2col -- */
+    .project-details__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* -- CTA band row -- */
+    .project-cta-band__actions {
+        flex-direction: row;
+        width: auto;
+    }
+
+    .project-cta-band__link--primary,
+    .project-cta-band__link--live {
+        width: auto;
+        min-width: 14rem;
+        max-width: none;
+    }
+
+    .project-cta-band__link--secondary {
+        width: auto;
+    }
+
+    /* Gallery 2 colonne */
+    .project-content__body .wp-block-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   12. RESPONSIVE - Desktop (>=1024px)
+   ============================================ */
+@media (min-width: 1024px) {
+
+    /* Archive: 2 colonne con piu respiro */
+    .archive-projects__grid {
+        gap: var(--spazio-8);
+    }
+
+    /* Micro hover su immagine */
+    @media (prefers-reduced-motion: no-preference) {
+        .archive-project__visual:hover .archive-project__image {
+            transform: scale(1.015);
+        }
+    }
+
+    /* -- Poster wide -- */
+    .single-project-poster__wrap {
+        aspect-ratio: 18 / 11;
+    }
+
+    /* Gallery 3 colonne su desktop */
+    .project-content__body .wp-block-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================
+   13. RESPONSIVE - Desktop wide (>=1200px)
+   ============================================ */
+@media (min-width: 1200px) {
+
+    /* -- Details grid 4col -- */
+    .project-details__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

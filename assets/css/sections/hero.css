@@ -1,0 +1,235 @@
+/* sections/hero.css */
+/* ============================================
+   HERO SECTION - Editoriale manifesto
+   Scope: solo blocco HERO di front-page.php.
+   Token ereditati da design-system.css.
+   ============================================ */
+
+/* Override locale di .section--full (definito in design-system.css, NON modificato):
+   disabilita min-height: 70vh per evitare che la hero spinga Featured Work sotto la piega.
+   Specificità .hero-section.section--full > .section--full → vince senza toccare design-system.css. */
+.hero-section.section--full {
+    min-height: auto;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.hero-section-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0;
+}
+
+/* ── Linea cornice editoriale ── */
+.hero--rule {
+    width: clamp(48px, 8vw, 96px);
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0 0 var(--spazio-2) 0;
+}
+
+/* ── Titolo manifesto ── */
+/* Override locale del token --testo-grande per effetto manifesto.
+   Composizione su due righe deterministiche via span: NOT JUST / A WEBSITE.
+   max-width: 12ch evita che "A WEBSITE" diventi troppo largo;
+   clamp(3.25rem, 12vw, 12rem) + line-height 0.9 per resa forte ma controllata. */
+.hero--title {
+    font-size: clamp(3.25rem, 12vw, 12rem);
+    line-height: 0.9;
+    margin: 0 0 clamp(var(--spazio-4), 5vh, var(--spazio-8)) 0;
+    max-width: 12ch;
+    text-wrap: balance;
+}
+
+.hero--title-line {
+    display: block; /* Forza due righe deterministiche: NOT JUST / A WEBSITE. */
+    white-space: nowrap; /* Su mobile evita che lo span interno si spezzi (NOT / JUST). */
+}
+
+/* ============================================
+   BLOCCO INTRO EDITORIALE
+   Badge (Torino / ruolo) a sinistra + bio & link a destra.
+   Desktop/tablet (>=768px): grid 2 colonne (badge stretto | content ampio).
+   Mobile (<768px): grid 1 colonna → ordine naturale del DOM
+     badge / bio / link.
+   Bordo solo top/bottom sul blocco complessivo (nessuna riga interna).
+   ============================================ */
+
+.hero--intro {
+    width: 100%;
+    border-top: 1px solid var(--bordo-soft);
+    border-bottom: 1px solid var(--bordo-soft);
+    padding-block: var(--spazio-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* Mobile: 1 colonna */
+    gap: var(--spazio-3);
+    align-items: start;
+}
+
+/* ── Badge editoriale compact (Torino / ruolo) ── */
+.hero--badge {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-1);
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--testo-muto);
+    line-height: 1.3;
+}
+
+/* Accento ruggine: solo "TORINO" (primo span) come micro-firma cromatica */
+.hero--badge span:first-child {
+    color: var(--accento);
+}
+
+/* ── Colonna destra: bio + link ── */
+.hero--intro-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-3);
+}
+
+.hero--intro-text {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--testo-lead);
+    line-height: var(--interlinea-base);
+    color: var(--testo-corpo);
+    max-width: 65ch;
+}
+
+/* ── Riga link sotto la bio (wrap ordinato) ── */
+.hero--intro-links {
+    display: flex;
+    gap: var(--spazio-4);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ── Link contatto/social ── */
+/* Correzione PM/Codex: tap target esplicito via min-height: 44px (WCAG 2.5.5),
+   non dipende dal line-height del contesto. */
+.hero--intro-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accento);
+    text-decoration: none;
+}
+
+/* Hover/focus in accento-hover (ruggine scura) per feedback coerente */
+.hero--intro-link:hover,
+.hero--intro-link:focus-visible {
+    color: var(--accento-hover);
+}
+
+/* ============================================
+   RESPONSIVE - TABLET+
+   Grid 2 colonne: badge stretto (auto) | content ampio (1fr).
+   ============================================ */
+
+@media (min-width: 768px) {
+    .hero--intro {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--spazio-6);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - DESKTOP/LAPTOP (>=1024px)
+   Griglia più larga: badge colonna fissa 180-240px + bio ampia.
+   Bio orizzontale (max-width: none + text-wrap: pretty) per ridurre
+   l'altezza della hero e far intravedere Featured Work sotto.
+   ============================================ */
+
+@media (min-width: 1024px) {
+    .hero--intro {
+        grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+        gap: clamp(var(--spazio-4), 6vw, var(--spazio-8));
+    }
+
+    .hero--intro-text {
+        max-width: none;
+        text-wrap: pretty;
+    }
+}
+
+/* ============================================
+   SAFEGUARD VIEWPORT BASSI (1366x768, 1024x600)
+   H1 e padding più compatti SENZA perdere l'effetto manifesto
+   (max H1 resta 10rem qui, non 9rem globale).
+   Attivo solo se height <= 720px AND width >= 768px.
+   ============================================ */
+
+@media (max-height: 720px) and (min-width: 768px) {
+    .hero-section-container {
+        padding-block: var(--spazio-4);
+    }
+
+    .hero--title {
+        font-size: clamp(3.25rem, 10vw, 9rem);
+        margin-bottom: var(--spazio-4);
+    }
+
+    .hero--intro {
+        padding-block: var(--spazio-3);
+    }
+}
+
+/* ============================================
+   HERO ANIMATIONS
+   Enhancement: visibile di default, animato solo se
+   prefers-reduced-motion: no-preference.
+   Stesso keyframe hero-rise, selettore blocco intro unico.
+   ============================================ */
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (<=430px)
+   Titolo più compatto: nessun overflow orizzontale su 320/375/390/430px,
+   intro resta leggibile sotto.
+   ============================================ */
+
+@media (max-width: 430px) {
+    .hero--title {
+        font-size: clamp(2.85rem, 14.5vw, 3.75rem);
+        line-height: 0.92;
+        max-width: none;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .hero--rule,
+    .hero--title-line,
+    .hero--intro {
+        opacity: 0;
+        animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero--rule                   { animation-delay: 0s; }
+    .hero--title-line:first-child { animation-delay: 0.15s; }
+    .hero--title-line:last-child  { animation-delay: 0.3s; }
+    .hero--intro                  { animation-delay: 0.45s; }
+
+}

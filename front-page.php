@@ -5,85 +5,99 @@ if (!defined('ABSPATH')) {
 
 <?php get_header(); ?>
 
-<!-- ============================================
-     1. HERO SECTION
-     ============================================ -->
+<main id="main" class="site-main">
 
-<section class="hero-section section--full">
-    <div class="hero-section-container container">
-        <h1 class="main--title">
-            <span class="hero--span--accent hero--letter">B</span><span class="hero--text">ABA</span><span class="hero--span--accent hero--letter">J</span><span class="hero--text">AGA-LAB.</span>
-        </h1>
+<?php get_template_part('template-parts/home/hero'); ?>
 
-        <p class="hero--subtitle">Sviluppo Web &amp; Architetture Digitali</p>
-
-        <p class="payoff">Progettazione ecosistemi digitali performanti, scalabili e con un design moderno studiato per <span class="hero--span--accent">convertire.</span></p>
-
-        <a href="<?php echo esc_url(get_permalink(get_page_by_path('contatti'))); ?>" class="btn--cta">Contattami</a>
-    </div>
-</section>
+<?php get_template_part('template-parts/home/featured-work'); ?>
 
 <!-- ============================================
-     2. FEATURED WORK (Splide Slider)
+     SERVIZI - Lista editoriale
      ============================================ -->
 
-<section class="featured-work">
-    <div class="featured-work-container container">
+<section id="servizi" class="services-list">
+    <div class="services-list-container container">
 
-        <header class="section--header">
-            <h2 class="secondary--title">Progetti in Evidenza</h2>
-            <nav class="featured-work-nav">
-                <a href="<?php echo esc_url(get_post_type_archive_link('portfolio')); ?>" class="btn--link">Vedi tutti</a>
-            </nav>
+        <header class="services-list__header">
+            <h2 class="services-list__eyebrow">
+                <span aria-hidden="true">&bull;</span>
+                <span>Servizi</span>
+            </h2>
         </header>
 
-        <div class="splide" id="progetti-slider" role="group" aria-label="Progetti in Evidenza"
-            data-usal="fade-u duration-900 delay-150">
-            <div class="splide__track">
-                <ul class="splide__list">
+        <div class="services-list__items">
 
-                    <?php
-                    $progetti_query = new WP_Query([
-                        'post_type'      => 'portfolio',
-                        'posts_per_page' => 5,
-                        'orderby'        => 'date',
-                        'order'          => 'DESC',
-                        'no_found_rows'  => true,
-                    ]);
+            <article class="services-list__item">
+                <span class="services-list__number">01.</span>
 
-                    if ($progetti_query->have_posts()) :
-                        while ($progetti_query->have_posts()) : $progetti_query->the_post();
-                    ?>
-                            <li class="splide__slide">
-                                <article class="progetto--card">
-                                    <div class="progetto--info">
-                                        <h3 class="progetto--titolo"><?php the_title(); ?></h3>
-                                        <a href="<?php the_permalink(); ?>" class="progetto--link">
-                                            Vedi progetto <span class="icona--freccia">&rarr;</span>
-                                        </a>
-                                    </div>
-                                    <div class="progetto--immagine">
-                                        <?php the_post_thumbnail('large'); ?>
-                                    </div>
-                                </article>
-                            </li>
-                    <?php
-                        endwhile;
-                        wp_reset_postdata();
-                    endif;
-                    ?>
+                <div class="services-list__content">
+                    <h3 class="services-list__title">Siti web</h3>
+                </div>
 
-                </ul>
-            </div>
+                <p class="services-list__text">Siti chiari, veloci e facili da aggiornare per professionisti, attivit&agrave; locali e realt&agrave; indipendenti.</p>
 
-            <div class="splide__arrows slider--controls">
-                <button class="splide__arrow splide__arrow--prev btn--prev" aria-label="Progetto precedente">
-                    <span class="icona--freccia">&larr;</span> Precedente
-                </button>
-                <button class="splide__arrow splide__arrow--next btn--next" aria-label="Progetto successivo">
-                    Successivo <span class="icona--freccia">&rarr;</span>
-                </button>
-            </div>
+                <img
+                    class="services-list__arrow"
+                    src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/icons/right-down.png'); ?>"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                >
+            </article>
+
+            <article class="services-list__item">
+                <span class="services-list__number">02.</span>
+
+                <div class="services-list__content">
+                    <h3 class="services-list__title">E-commerce</h3>
+                </div>
+
+                <p class="services-list__text">Cataloghi, schede prodotto, carrello e checkout pensati per vendere online senza complicare la gestione.</p>
+
+                <img
+                    class="services-list__arrow"
+                    src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/icons/right-down.png'); ?>"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                >
+            </article>
+
+            <article class="services-list__item">
+                <span class="services-list__number">03.</span>
+
+                <div class="services-list__content">
+                    <h3 class="services-list__title">Strumenti digitali</h3>
+                </div>
+
+                <p class="services-list__text">Gestionale, dashboard e piccoli strumenti su misura per semplificare lavoro e processi interni.</p>
+
+                <img
+                    class="services-list__arrow"
+                    src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/icons/right-down.png'); ?>"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                >
+            </article>
+
+            <article class="services-list__item">
+                <span class="services-list__number">04.</span>
+
+                <div class="services-list__content">
+                    <h3 class="services-list__title">Performance e continuit&agrave;</h3>
+                </div>
+
+                <p class="services-list__text">Ottimizzazione, manutenzione, SEO tecnica di base e supporto dopo il lancio.</p>
+
+                <img
+                    class="services-list__arrow"
+                    src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/icons/right-down.png'); ?>"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                >
+            </article>
 
         </div>
 
@@ -91,115 +105,56 @@ if (!defined('ABSPATH')) {
 </section>
 
 <!-- ============================================
-     COSA REALIZZO
+     COME LAVORO - Metodo
      ============================================ -->
 
-<section class="cosa-realizzo">
-    <div class="container">
-        <div class="section--header" data-usal="fade-u duration-900">
-            <h2 class="secondary--title">Servizi</h2>
-            <nav>
-                <a href="<?php echo esc_url(get_permalink(get_page_by_path('servizi'))); ?>" class="btn--link">Scopri di pi&ugrave;</a>
-            </nav>
-        </div>
-        <div class="grid--1">
-            <div class="grid-item" data-usal="fade-u duration-1100">
-                <?php echo wp_get_attachment_image(57, 'thumbnail', false, [
-                    'alt'         => 'Sviluppo WordPress ed E-Commerce su misura',
-                    'class'       => 'grid-icon',
-                ]); ?>
-                <hr class="linea--separatrice">
-                <h3>WordPress & E-Commerce</h3>
-                <p class="paragraph">Siti veloci, sicuri e su misura. Sviluppo temi child, integrazioni WooCommerce e architetture pensate per crescere &mdash; senza dipendere da plugin inutili.</p>
-            </div>
-            <div class="grid-item" data-usal="fade-u duration-1100 delay-250">
-                <?php echo wp_get_attachment_image(56, 'thumbnail', false, [
-                    'alt'         => 'Realizzazione Landing Page ad alta conversione',
-                    'class'       => 'grid-icon',
-                ]); ?>
-                <hr class="linea--separatrice">
-                <h3>Landing Page</h3>
-                <p class="paragraph">Una pagina che converte non si improvvisa. Studio layout, gerarchia visiva e copy per trasformare i visitatori in clienti &mdash; con performance al top su ogni dispositivo.</p>
-            </div>
-            <div class="grid-item" data-usal="fade-u duration-1100 delay-500">
-                <?php echo wp_get_attachment_image(59, 'thumbnail', false, [
-                    'alt'         => 'Progettazione Brand Identity e identità visiva',
-                    'class'       => 'grid-icon',
-                ]); ?>
-                <hr class="linea--separatrice">
-                <h3>Brand Identity</h3>
-                <p class="paragraph">Logo, palette colori, tipografia e materiali grafici su misura. Definisco l'identit&agrave; visiva del tuo brand da zero &mdash; coerente, riconoscibile e pronta per ogni canale, dal web alla stampa.</p>
-            </div>
-        </div>
-    </div>
-</section>
+<section class="method-list">
+    <div class="method-list-container container">
 
-<!-- ============================================
-     COME LAVORO
-     ============================================ -->
+        <header class="home-section-heading">
+            <p class="home-section-heading__kicker">
+                <span aria-hidden="true">&bull;</span>
+                <span>Metodo</span>
+            </p>
+            <h2 class="home-section-heading__title">Come lavoro</h2>
+        </header>
 
-<section class="come-lavoro">
-    <div class="container">
-        <div class="section--header" data-usal="fade-u duration-900">
-            <h2 class="secondary--title">Work Flow</h2>
-            <nav>
-                <a href="<?php echo esc_url(get_permalink(get_page_by_path('servizi'))); ?>" class="btn--link">Scopri di pi&ugrave;</a>
-            </nav>
+        <div class="method-list__items">
+
+            <article class="method-list__item" data-usal="fade-u duration-900">
+                <span class="method-list__number" aria-hidden="true">01.</span>
+                <div class="method-list__content">
+                    <h3 class="method-list__heading">Capire</h3>
+                    <p class="method-list__text">Capisco obiettivi, contenuti e vincoli reali del progetto prima di parlare di strumenti.</p>
+                </div>
+            </article>
+
+            <article class="method-list__item" data-usal="fade-u duration-900 delay-100">
+                <span class="method-list__number" aria-hidden="true">02.</span>
+                <div class="method-list__content">
+                    <h3 class="method-list__heading">Strutturare</h3>
+                    <p class="method-list__text">Organizzo pagine, percorsi e priorit&agrave; prima di passare all&rsquo;interfaccia.</p>
+                </div>
+            </article>
+
+            <article class="method-list__item" data-usal="fade-u duration-900 delay-200">
+                <span class="method-list__number" aria-hidden="true">03.</span>
+                <div class="method-list__content">
+                    <h3 class="method-list__heading">Sviluppare</h3>
+                    <p class="method-list__text">Costruisco il sito o lo strumento digitale con attenzione a gestione, velocit&agrave; e stabilit&agrave;.</p>
+                </div>
+            </article>
+
+            <article class="method-list__item" data-usal="fade-u duration-900 delay-300">
+                <span class="method-list__number" aria-hidden="true">04.</span>
+                <div class="method-list__content">
+                    <h3 class="method-list__heading">Lanciare e seguire</h3>
+                    <p class="method-list__text">Test, pubblicazione, piccole correzioni e supporto dopo il lancio.</p>
+                </div>
+            </article>
+
         </div>
 
-        <div class="grid--1">
-            <div class="grid-item" data-usal="fade-u duration-1100">
-                <span class="grid-item--numero">01</span>
-                <hr class="linea--separatrice">
-                <h3>UI/UX con Figma</h3>
-                <p class="paragraph">Prima di scrivere una riga di codice, progetto wireframe, prototipi e design system in Figma. Ogni scelta visiva ha una ragione &mdash; niente &egrave; lasciato al caso.</p>
-            </div>
-            <div class="grid-item" data-usal="fade-u duration-1100 delay-250">
-                <span class="grid-item--numero">02</span>
-                <hr class="linea--separatrice">
-                <h3>Sviluppo Custom</h3>
-                <p class="paragraph">Niente page builder, niente scorciatoie. Codice pulito, temi child su misura e architetture pensate per durare &mdash; veloci, sicure e facili da mantenere.</p>
-            </div>
-            <div class="grid-item" data-usal="fade-u duration-1100 delay-500">
-                <span class="grid-item--numero">03</span>
-                <hr class="linea--separatrice">
-                <h3>Elementor Pro</h3>
-                <p class="paragraph">Quando il progetto richiede velocit&agrave; senza sacrificare la qualit&agrave;, uso Elementor Pro per costruire layout flessibili e facilmente gestibili dal cliente.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================
-     OTTIMIZZAZIONE & SEO
-     ============================================ -->
-
-<section class="ottimizzazione-seo">
-    <div class="container">
-        <div class="section--header" data-usal="fade-u duration-900">
-            <h2 class="secondary--title">Ottimizzazione & SEO</h2>
-            <nav>
-                <a href="<?php echo esc_url(get_permalink(get_page_by_path('servizi'))); ?>" class="btn--link">Scopri di pi&ugrave;</a>
-            </nav>
-        </div>
-
-        <div class="grid--1">
-            <div class="grid-item" data-usal="fade-u duration-1100">
-                <hr class="linea--separatrice">
-                <h3>SEO Tecnico</h3>
-                <p class="paragraph">Velocit&agrave;, Core Web Vitals, struttura semantica e markup ottimizzato. Costruisco siti pensati per rankare &mdash; non solo per essere belli.</p>
-            </div>
-            <div class="grid-item" data-usal="fade-u duration-1100 delay-250">
-                <hr class="linea--separatrice">
-                <h3>Manutenzione</h3>
-                <p class="paragraph">Aggiornamenti, backup automatici, monitoraggio della sicurezza. Il tuo sito rimane sempre veloce, protetto e funzionante &mdash; senza che tu debba pensarci.</p>
-            </div>
-            <div class="grid-item" data-usal="fade-u duration-1100 delay-500">
-                <hr class="linea--separatrice">
-                <h3>Consulenza</h3>
-                <p class="paragraph">Hai un progetto in testa ma non sai da dove partire? Analizziamo insieme obiettivi, stack tecnologico e roadmap &mdash; cos&igrave; ogni decisione &egrave; consapevole.</p>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -210,12 +165,17 @@ if (!defined('ABSPATH')) {
 <section class="tech-stack">
     <div class="container">
 
-        <div class="section--header" data-usal="fade-u duration-900">
-            <h2 class="secondary--title">Tech Stack</h2>
-            <nav>
-                <a href="<?php echo esc_url(get_permalink(get_page_by_path('about'))); ?>" class="btn--link">Vedi tutto</a>
-            </nav>
-        </div>
+        <header class="home-section-heading" data-usal="fade-u duration-900">
+            <p class="home-section-heading__kicker">
+                <span aria-hidden="true">&bull;</span>
+                <span>Stack</span>
+            </p>
+            <h2 class="home-section-heading__title">Tecnologie e strumenti</h2>
+            <!-- Link About/Tech Stack temporaneamente disattivato -->
+            <!-- <nav>
+                <a href="<?php echo esc_url(babajaga_page_link('about', '/about/')); ?>" class="btn--link">Vedi tutto</a>
+            </nav> -->
+        </header>
 
         <?php
         $icons = [
@@ -226,8 +186,6 @@ if (!defined('ABSPATH')) {
             'scss'      => 39,
             'figma'     => 40,
             'wordpress' => 41,
-            'elementor' => 42,
-            'yoast'     => 43,
             'woo'       => 47,
             'rankmath'  => 52,
         ];
@@ -240,34 +198,26 @@ if (!defined('ABSPATH')) {
         <table class="tech-table">
             <tbody>
                 <tr data-usal="fade-l duration-900">
-                    <th scope="row">CMS & Framework</th>
+                    <th scope="row">Sviluppo</th>
                     <td><?php echo wp_get_attachment_image($icons['wordpress'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'WordPress'])); ?> WordPress</td>
                     <td><?php echo wp_get_attachment_image($icons['php'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'PHP'])); ?> PHP</td>
+                    <td><?php echo wp_get_attachment_image($icons['js'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'JavaScript'])); ?> JavaScript</td>
                 </tr>
                 <tr data-usal="fade-l duration-900 delay-80">
-                    <th scope="row">Frontend</th>
+                    <th scope="row">Interfaccia</th>
                     <td><?php echo wp_get_attachment_image($icons['html'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'HTML5'])); ?> HTML</td>
                     <td><?php echo wp_get_attachment_image($icons['css'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'CSS3'])); ?> CSS</td>
                     <td><?php echo wp_get_attachment_image($icons['scss'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'SCSS'])); ?> SCSS</td>
-                    <td><?php echo wp_get_attachment_image($icons['js'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'JavaScript'])); ?> JavaScript</td>
                 </tr>
                 <tr data-usal="fade-l duration-900 delay-160">
-                    <th scope="row">E-Commerce</th>
+                    <th scope="row">E-commerce</th>
                     <td><?php echo wp_get_attachment_image($icons['woo'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'WooCommerce'])); ?> WooCommerce</td>
                 </tr>
                 <tr data-usal="fade-l duration-900 delay-240">
-                    <th scope="row">Page Builder</th>
-                    <td><?php echo wp_get_attachment_image($icons['elementor'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'Elementor Pro'])); ?> Elementor Pro</td>
-                </tr>
-                <tr data-usal="fade-l duration-900 delay-320">
-                    <th scope="row">Design & Prototipazione</th>
+                    <th scope="row">Design & SEO</th>
                     <td><?php echo wp_get_attachment_image($icons['figma'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'Figma'])); ?> Figma</td>
-                </tr>
-                <tr data-usal="fade-l duration-900 delay-400">
-                    <th scope="row">SEO</th>
-                    <td><?php echo wp_get_attachment_image($icons['yoast'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'Yoast SEO'])); ?> Yoast</td>
                     <td><?php echo wp_get_attachment_image($icons['rankmath'], 'thumbnail', false, array_merge($attr_tech, ['alt' => 'RankMath SEO'])); ?> RankMath</td>
-                    <td>SEO Tecnico</td>
+                    <td>SEO tecnico</td>
                 </tr>
             </tbody>
         </table>
@@ -279,31 +229,45 @@ if (!defined('ABSPATH')) {
      CHI SONO
      ============================================ -->
 
-<section class="about">
+<section id="about" class="about">
     <div class="container">
 
-        <div class="section--header" data-usal="fade-u duration-900">
-            <h2 class="secondary--title" data-usal="fade-u duration-900">Chi Sono</h2>
-        </div>
+        <header class="home-section-heading" data-usal="fade-u duration-900">
+            <p class="home-section-heading__kicker">
+                <span aria-hidden="true">&bull;</span>
+                <span>About</span>
+            </p>
+            <h2 class="home-section-heading__title">Chi sono</h2>
+        </header>
 
         <div class="about--content">
 
             <div class="about--foto-wrapper" data-usal="line-[o+0 b+1 tx+8|o+100 b+0 tx+0] duration-1100">
-                <?php echo wp_get_attachment_image(51, 'large', false, [
-                    'alt'   => 'Marco Marraro - Web Developer Freelance Torino',
-                    'class' => 'about--foto'
-                ]); ?>
+                <?php echo wp_get_attachment_image(
+                    150,
+                    'large',
+                    false,
+                    [
+                        'class'   => 'about--foto',
+                        'loading' => 'lazy',
+                        'alt'     => esc_attr('Marco Marraro, web developer freelance a Torino'),
+                    ]
+                ); ?>
             </div>
 
             <div class="about--testo" data-usal="fade-l duration-900 delay-200">
                 <hr class="linea--separatrice">
                 <p class="paragraph">
-                    Marco Marraro, developer freelance a Torino e fondatore di Babajaga-Lab. Costruisco siti editoriali minimalisti ed e-commerce solidi con WordPress custom e Figma.
+                    Sono Marco Marraro, web developer freelance a Torino.
                 </p>
                 <p class="paragraph">
-                    Dal concept al lancio: codice pulito, accessibile, ottimizzato. Ogni progetto racconta una storia digitale che funziona.
+                    BabaJaga-Lab &egrave; il nome che uso per raccogliere il mio lavoro: siti web, e-commerce e strumenti digitali per professionisti, attivit&agrave; locali e realt&agrave; indipendenti.
                 </p>
-                <a href="<?php echo esc_url(get_permalink(get_page_by_path('about'))); ?>" class="btn--cta">Scopri di pi&ugrave;</a>
+                <p class="paragraph">
+                    Mi occupo di struttura, interfaccia e sviluppo, cercando soluzioni chiare, veloci e semplici da mantenere nel tempo.
+                </p>
+                <!-- CTA About temporaneamente disattivata -->
+                <!-- <a href="<?php echo esc_url(babajaga_page_link('about', '/about/')); ?>" class="btn--cta">Scopri di pi&ugrave;</a> -->
             </div>
 
         </div>
@@ -314,15 +278,37 @@ if (!defined('ABSPATH')) {
      CONTATTI
      ============================================ -->
 
-<section class="contatti">
+<section id="contatti" class="contatti">
     <div class="container">
-        <div class="section--header" data-usal="fade-u duration-900">
-            <h2 class="secondary--title">Contatti</h2>
-        </div>
+        <header class="home-section-heading" data-usal="fade-u duration-900">
+            <p class="home-section-heading__kicker">
+                <span aria-hidden="true">&bull;</span>
+                <span>Contatti</span>
+            </p>
+            <h2 class="home-section-heading__title">Scrivimi</h2>
+        </header>
+        <?php
+        // Fallback email se Forminator o il form non sono disponibili
+        $fallback_email  = 'babajagalab.torino@gmail.com';
+        $fallback_mailto = 'mailto:' . antispambot($fallback_email);
+        ?>
+
         <div data-usal="fade-u duration-900 delay-150">
-            <?php echo do_shortcode('[forminator_form id="67"]'); ?>
+            <?php if (shortcode_exists('forminator_form')) : ?>
+                <?php echo do_shortcode('[forminator_form id="67"]'); ?>
+            <?php else : ?>
+                <p class="paragraph testo--muto">Il modulo non &egrave; disponibile al momento.</p>
+                <p class="paragraph">
+                    <a href="<?php echo esc_url($fallback_mailto); ?>" class="btn--cta">Scrivimi via email</a>
+                </p>
+                <p class="paragraph testo--muto">
+                    Oppure copia l'indirizzo: <span><?php echo esc_html(antispambot($fallback_email)); ?></span>
+                </p>
+            <?php endif; ?>
         </div>
     </div>
 </section>
+
+</main>
 
 <?php get_footer(); ?>

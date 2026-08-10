@@ -1,0 +1,334 @@
+/* ============================================
+   SERVICES — Pagina Servizi
+   Babajaga Lab · CSS dedicato
+   ============================================ */
+
+/* ============================================
+   1. HERO SERVIZI
+   ============================================ */
+.services-hero {
+    background: var(--sfondo);
+}
+
+.services-hero .container {
+    padding-top: var(--spazio-12);
+    padding-bottom: var(--spazio-6);
+}
+
+.services-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.services-hero__rule {
+    width: clamp(48px, 8vw, 96px);
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0 0 var(--spazio-2) 0;
+}
+
+.services-hero__eyebrow {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accento);
+    margin: 0;
+}
+
+.services-hero__title {
+    font-family: var(--font-display);
+    font-size: var(--testo-titolo);
+    font-weight: var(--grassetto-titolo);
+    line-height: var(--interlinea-titolo);
+    color: var(--testo);
+    margin: 0;
+    text-wrap: balance;
+}
+
+.services-hero__intro {
+    font-family: var(--font-accent);
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    font-weight: var(--grassetto-base);
+    line-height: 1.55;
+    color: var(--testo-muto);
+    max-width: 55ch;
+    margin: var(--spazio-1) 0 0 0;
+}
+
+/* ============================================
+   2. LISTA SERVIZI — 7 items
+   ============================================ */
+.services-list {
+    background: var(--sfondo);
+}
+
+.services-list .container {
+    padding-top: 0;
+    padding-bottom: var(--spazio-12);
+}
+
+.services-list__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* -- Singolo servizio -- */
+.services-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+    padding: var(--spazio-5) 0;
+    border-top: 1px solid var(--bordo-soft);
+}
+
+.services-list__item:last-child {
+    border-bottom: 1px solid var(--bordo-soft);
+}
+
+.services-list__number {
+    font-family: var(--font-accent);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: var(--grassetto-hero);
+    line-height: 1;
+    color: var(--accento);
+    opacity: 0.12;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* -- SVG inline editoriali -- */
+.services-list .service-icon {
+    width: clamp(2.75rem, 5vw, 4rem);
+    height: clamp(2.75rem, 5vw, 4rem);
+    color: var(--accento);
+    flex-shrink: 0;
+}
+
+.services-list__divider {
+    width: clamp(32px, 6vw, 64px);
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0;
+}
+
+.services-list__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-1);
+}
+
+.services-list__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.2;
+    color: var(--testo);
+    margin: 0;
+}
+
+.services-list__copy {
+    font-size: var(--testo-card);
+    line-height: var(--interlinea-base);
+    color: var(--testo-corpo);
+    max-width: 55ch;
+    margin: 0;
+}
+
+/* ============================================
+   3. METODO DI LAVORO — 5 step
+   ============================================ */
+.services-method {
+    background: var(--sfondo-alt);
+}
+
+.services-method .container {
+    padding-top: var(--spazio-8);
+    padding-bottom: var(--spazio-12);
+}
+
+.services-method__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-1);
+    margin-bottom: var(--spazio-6);
+}
+
+.services-method__eyebrow {
+    font-family: var(--font-accent);
+    font-size: var(--testo-piccolo);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accento);
+    margin: 0;
+}
+
+.services-method__title {
+    font-family: var(--font-display);
+    font-size: var(--testo-sottotitolo);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.15;
+    color: var(--testo);
+    margin: 0;
+}
+
+.services-method__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spazio-5);
+}
+
+/* -- Singolo step -- */
+.services-method__step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-2);
+}
+
+.services-method__number {
+    font-family: var(--font-accent);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: var(--grassetto-hero);
+    line-height: 1;
+    color: var(--accento);
+    opacity: 0.15;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    user-select: none;
+}
+
+.services-method__divider {
+    width: clamp(32px, 6vw, 48px);
+    height: 1px;
+    border: 0;
+    background: var(--bordo-soft);
+    margin: 0;
+}
+
+.services-method__step-title {
+    font-family: var(--font-display);
+    font-size: var(--testo-sottotitolo);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.2;
+    color: var(--testo);
+    margin: 0;
+}
+
+.services-method__step-copy {
+    font-size: var(--testo-card);
+    line-height: var(--interlinea-base);
+    color: var(--testo-corpo);
+    max-width: 48ch;
+    margin: 0;
+}
+
+/* ============================================
+   4. CTA FINALE — Dark band
+   ============================================ */
+.services-cta {
+    background: var(--bordo-forte);
+    color: var(--sfondo);
+}
+
+.services-cta .container {
+    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.services-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spazio-4);
+    text-align: center;
+}
+
+.services-cta__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: var(--grassetto-sottotitolo);
+    line-height: 1.2;
+    color: var(--sfondo);
+    margin: 0;
+    text-wrap: balance;
+    max-width: 40ch;
+}
+
+.services-cta__text {
+    font-size: 1rem;
+    color: var(--sfondo-alt);
+    line-height: 1.6;
+    max-width: 45ch;
+    margin: 0;
+}
+
+/* CTA: btn--cta btn--cta--on-dark gestisce visual. Qui solo layout. */
+.services-cta__button {
+    width: 100%;
+    max-width: 320px;
+}
+
+/* ============================================
+   RESPONSIVE — Tablet (≥768px)
+   ============================================ */
+@media (min-width: 768px) {
+
+    /* Lista servizi: layout orizzontale */
+    .services-list__item {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--spazio-4);
+    }
+
+    .services-list__number,
+    .services-list .service-icon {
+        min-width: 4rem;
+        flex-shrink: 0;
+    }
+
+    .services-list .service-icon {
+        width: clamp(3.5rem, 4vw, 4.5rem);
+        height: clamp(3.5rem, 4vw, 4.5rem);
+    }
+
+    .services-list__divider {
+        display: none;
+    }
+
+    .services-list__body {
+        padding-top: var(--spazio-1);
+    }
+
+    /* Metodo: 2 colonne */
+    .services-method__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spazio-6);
+    }
+
+    /* CTA bottone auto-width */
+    .services-cta__button {
+        width: auto;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — Desktop (≥1024px)
+   ============================================ */
+@media (min-width: 1024px) {
+
+    /* Metodo: 5 colonne */
+    .services-method__grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--spazio-4);
+    }
+
+    /* Lista servizi: più respiro */
+    .services-list__item {
+        padding: var(--spazio-6) 0;
+    }
+}

@@ -12,6 +12,7 @@
 /wp-content/themes/index.php
 /wp-includes/
 /index.php
+!index.php
 /license.txt
 /readme.html
 /wp-*.php
@@ -38,6 +39,12 @@ wp-config.php
 # Editor / IDE
 .vscode/
 .claude/
+
+# Secrets / agent workspace
+/.env
+/.env.*
+/.codex/
+/.agents/
 
 # All plugins
 #

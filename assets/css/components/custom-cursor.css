@@ -1,0 +1,93 @@
+/* components/custom-cursor.css */
+/* Desktop-only custom cursor enhancement */
+
+.custom-cursor {
+    display: none;
+}
+
+@media (pointer: fine) and (hover: hover) {
+    html.has-custom-cursor,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor .project-wall__link,
+    html.has-custom-cursor .services-list__item {
+        cursor: none;
+    }
+
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor select,
+    html.has-custom-cursor label,
+    html.has-custom-cursor [contenteditable="true"] {
+        cursor: auto;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: var(--accento);
+        color: var(--sfondo);
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+        transition:
+            width 180ms ease,
+            height 180ms ease,
+            background-color 180ms ease,
+            color 180ms ease,
+            opacity 180ms ease;
+        will-change: transform;
+    }
+
+    .custom-cursor.is-visible {
+        opacity: 1;
+    }
+
+    .custom-cursor.is-interactive {
+        width: 42px;
+        height: 42px;
+        background: var(--testo);
+        color: var(--sfondo);
+        mix-blend-mode: difference;
+    }
+
+    .custom-cursor.is-view {
+        width: 58px;
+        height: 58px;
+        background: var(--testo);
+        color: var(--sfondo);
+        mix-blend-mode: normal;
+    }
+
+    .custom-cursor.is-form {
+        opacity: 0;
+    }
+
+    .custom-cursor__label {
+        font-family: var(--font-accent);
+        font-size: 0.625rem;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0;
+        transform: translateY(1px);
+        transition: opacity 140ms ease;
+    }
+
+    .custom-cursor.is-view .custom-cursor__label {
+        opacity: 1;
+    }
+}
+
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+    .custom-cursor {
+        display: none;
+    }
+}
