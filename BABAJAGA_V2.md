@@ -8,8 +8,9 @@ Source of truth di prodotto e design per il redesign V2. Le regole operative e d
 - `main` resta stabile.
 - TASK 00 audit: approvato.
 - TASK 01 documentation reset: completed.
-- TASK 02 art direction e homepage blueprint: in human review.
-- Hero V1, font e palette V2 sono approvati; il restante copy e il design system non lo sono ancora.
+- TASK 02 art direction e homepage blueprint: superato dal reset corrente.
+- TASK R01 Architecture Reset: in human review.
+- Il copy Hero V1 resta approvato. Font, palette, shell header/footer e design system V2 sono riaperti e non ancora approvati.
 
 ## Obiettivo e pubblico
 
@@ -25,16 +26,20 @@ Il sito non deve posizionarsi principalmente come portfolio di un freelance loca
 
 ## Reference e art direction
 
-Reference principale: <https://afternow.co/>.
+Reference visuale principale: screenshot del portfolio di Charlie Osborne forniti dal PM.
+
+Reference strutturale di supporto: <https://afternow.co/>.
 
 `REFERENCE = GRAMMATICA`, non template da riprodurre.
 
 Da reinterpretare:
 
 - typography di grande scala e gerarchie editoriali;
+- griglia editoriale percepibile attraverso allineamenti, ritmo e campi vuoti;
 - whitespace e ritmo per capitoli;
 - storytelling project-first;
 - composizioni asimmetriche e image scale;
+- campi cromatici, sfumature e onde come transizioni atmosferiche controllate;
 - micro-tipografia e informazioni funzionali solo dove realmente necessarie;
 - navigazione minimale;
 - motion e transizioni controllate;
@@ -53,40 +58,62 @@ Babajaga V2 e' concepito come una piccola **DIGITAL EXHIBITION**. La metafora pr
 
 - Hero = identita' dell'autore;
 - Project Gallery = opere;
-- Technologies = strumenti/materiali;
+- Practice = sintesi editoriale di servizi, capacità e strumenti;
 - Manifesto = autore + museum wall label;
-- Journal / Note = ricerca e pensiero;
+- Proof = testimonianze reali, solo se disponibili e approvate;
+- Journal / Note = ricerca e pensiero, solo se esistono contenuti reali;
 - Final Contact = incontro con l'autore.
 
 La metafora orienta gerarchia, spazio e ritmo. Non autorizza elementi museali letterali, decorazioni kitsch o UI tematica.
 
-## Art direction approvata per blueprint
+## Art direction stabile e decisioni riaperte
 
 La specifica completa è in `BABAJAGA_HOMEPAGE_V2.md`.
 
-- Primary typography: Instrument Sans per display, heading e body.
-- Secondary typography: IBM Plex Mono, limitato a metadata, didascalie e informazioni tecniche/archivistiche.
-- Palette: Warm Paper `#F4F2ED`, Ink `#111111`, Graphite `#343434`, Muted `#74716B`, Hairline `#D8D5CE`, White `#FFFFFF`.
-- Colore portato principalmente dalle opere, senza accent globale aggressivo.
-- Grid editoriale: 12 colonne desktop, 6 tablet, 4 mobile, con offset, asimmetria e full-bleed controllato.
+- Typography: Archivo è il candidato gratuito da testare per display, heading e body; non è ancora approvato né installato. L'eventuale famiglia secondaria resta aperta e deve avere un ruolo reale.
+- Palette: riaperta. La direzione da esplorare è scura, ad alto contrasto e distinta dalla reference; l'arancio è escluso come accent dominante. Ruoli e valori HEX verranno scelti dopo il concept Hero.
+- Colore: può arrivare dai progetti e da un solo gesto atmosferico controllato. Gradienti, onde e bagliori sono candidati, non elementi obbligatori.
+- Grid editoriale: 12/6/4 è un modello compositivo di lavoro, non una legge CSS. Breakpoint e collapse restano content-driven.
+- Signature gesture candidata: impulsi o gocce luminose che percorrono alcune linee verticali della griglia. Deve essere rara, sobria, non necessaria alla comprensione e validata prima in statico.
 - Principio centrale: `SPACE IS CONTENT`.
 
-Manrope, Azeret Mono e la palette runtime corrente sono legacy, non vincoli V2. L'approvazione della direzione non autorizza installazione font o implementazione del design system.
+Instrument Sans, IBM Plex Mono, Manrope, Azeret Mono, Warm Paper e la palette runtime corrente sono legacy o ipotesi superate, non vincoli V2. Il task corrente non autorizza installazione font, modifica del Customizer o implementazione del design system.
+
+### Metodo visual-first
+
+Ogni macro-sezione procede in questo ordine:
+
+1. reference mirate e problema progettuale;
+2. tre direzioni visuali chiaramente differenti;
+3. selezione e revisione del PM;
+4. composizione desktop, tablet e mobile;
+5. prototipo statico accessibile;
+6. QA visuale e responsive;
+7. motion solo dopo l'approvazione dello statico;
+8. estrazione o aggiornamento dei token dimostrati dal lavoro;
+9. stop e human review prima della sezione successiva.
+
+Il design system V2 emerge dalle sezioni approvate, iniziando dalla Hero. Non si congela in anticipo una palette o una tipografia prive di prova visuale.
 
 ## Architettura homepage
 
 La specifica completa e i wireframe sono in `BABAJAGA_HOMEPAGE_V2.md`.
 
-1. Brand intro.
+1. Header minimale, integrato visualmente con la Hero.
 2. Hero.
-3. Project Gallery.
-4. Technologies / Tools.
-5. Manifesto: portrait + museum wall label + firma opzionale.
-6. Journal / Note.
-7. Final Contact.
-8. Minimal Footer.
+3. Selected Works / Project Gallery.
+4. Practice: sintesi editoriale di servizi, capacità e strumenti.
+5. Manifesto / About: portrait + museum wall label + firma opzionale.
+6. Proof / Testimonials, solo con testimonianze reali e approvate.
+7. Journal / Note, solo con contenuti reali; non è un launch blocker.
+8. Final Contact.
+9. Minimal Footer.
 
-Project Gallery è il nucleo della pagina. Non migrare nella home V2 services grid, capabilities grid, processo in quattro step, logo tech wall, statistiche, testimonial, percentuali, tag progetto o descrizioni lunghe.
+La versione essenziale di lancio può essere: `Hero → Works → Practice → About → Contact`. Project Gallery è il nucleo della pagina. Brand Intro resta un possibile preludio da progettare e implementare dopo l'approvazione della Hero statica.
+
+Non migrare nella home V2 services grid, capabilities grid, processo in quattro step, logo tech wall, statistiche decorative, testimonial inventate, percentuali, tag progetto o descrizioni lunghe. Proof e Journal entrano solo quando contenuto, funzione e qualità giustificano il loro spazio.
+
+Header e footer della homepage potranno usare una shell custom nel child theme per integrarsi con l'art direction, ma la decisione resta aperta fino al concept Hero. In caso di shell custom si riusa il menu WordPress esistente: nessuna navigazione duplicata o hardcoded. Le pagine interne possono mantenere temporaneamente Blocksy.
 
 ### Project Gallery policy
 
@@ -94,9 +121,11 @@ La Gallery usa immagini di dimensioni differenti, grandi campi di whitespace, as
 
 **NO PROJECT TAGS IN HOMEPAGE GALLERY.** Sotto le opere non mostrare stack, categorie, e-commerce, WordPress, development, UX, badge o pill. Il nome del progetto e' sufficiente; l'anno e' opzionale solo se migliora la composizione. Le informazioni tecniche appartengono al case study.
 
-### Technologies / Tools policy
+### Practice policy
 
-La sezione e' trattata come **TOOLS / MATERIALS**, attraverso typography, spazio e composizione Swiss/editorial. Non deve diventare logo wall, badge, pill, progress bar, percentuali o una junior tech stack section.
+La sezione riunisce servizi, capacità e strumenti in un unico capitolo editoriale. Deve chiarire cosa fa Marco senza diventare un catalogo commerciale, una services grid o una junior tech stack section. Typography, gerarchia, spazio e composizione precedono container e decorazioni.
+
+Non usare logo wall, badge, pill, progress bar, percentuali, icone seriali o card identiche. La tassonomia e il naming restano `PM REVIEW REQUIRED`.
 
 Una tecnologia puo' essere presentata come core technology personale solo quando Marco la usa e puo' discuterla con sufficiente autonomia. Node.js ed Express non sono automaticamente core technology: possono essere raccontati nel case study Jolly Joker con il contesto corretto, cioe' architettura/progettazione guidata da Marco e implementazione fortemente AI-assisted. Lista definitiva: `PM REVIEW REQUIRED`.
 
@@ -134,7 +163,7 @@ Il solo copy V1 approvato è:
 - `WEB DESIGNER & DEVELOPER`;
 - `Il web è un lavoro di design, sviluppo e cura. Per me, anche un po’ d’arte.`
 
-Non riscriverlo durante TASK 02. Tutto il restante copy V2 viene sviluppato e approvato separatamente con il proprietario.
+Non riscriverlo durante TASK R01 o durante il primo Hero Concept Sprint. Tutto il restante copy V2 viene sviluppato e approvato separatamente con il proprietario.
 
 Codex non genera autonomamente:
 
@@ -236,27 +265,28 @@ Principi obbligatori:
 - Polylang non determina il visual design frontend.
 - Il design deve essere verificato con copy reale IT/EN/FR/ES.
 
-Nessuna installazione di Polylang o altra modifica runtime e' autorizzata da TASK 02.
+Nessuna installazione di Polylang o altra modifica runtime e' autorizzata dal task corrente.
 
-## Roadmap approvata
+## Roadmap corrente
 
 1. Git/GitHub safety — completato.
 2. Documentation reset — TASK 01 — completato.
-3. Art Direction + Homepage Blueprint + Motion System — TASK 02 — in human review.
-4. Copy Workshop: Technologies microcopy se necessaria, Manifesto, Journal naming/microcopy, Final Contact e navigation.
-5. Design System V2.
-6. Brand Intro + Hero static foundation.
-7. Hero GSAP choreography.
-8. Project Gallery.
-9. Technologies / Tools.
-10. Manifesto.
-11. Journal / Note.
-12. Final Contact + Footer + Navigation.
-13. Case Study System.
-14. Multilingual integration.
-15. Responsive brutal QA sulla matrice completa, 125% e 200%.
-16. Accessibility + Performance + Motion QA.
-17. Legacy runtime/dead-code cleanup.
-18. Release candidate → review → approvazione → merge `main`.
+3. Architecture Reset — TASK R01 — in human review.
+4. Hero Concept Sprint: tre direzioni visuali, senza codice runtime.
+5. Hero selected direction: desktop, tablet e mobile.
+6. Hero static foundation + decisione sulla homepage shell custom/Blocksy.
+7. Estrazione dei primi token V2 dimostrati dalla Hero.
+8. Hero motion + Brand Intro, solo dopo approvazione dello statico.
+9. Selected Works / Project Gallery.
+10. Practice.
+11. Manifesto / About.
+12. Proof e Journal / Note, se contenuti reali e priorità ne giustificano l'inclusione.
+13. Final Contact + Footer + Navigation.
+14. Case Study System.
+15. Multilingual integration.
+16. Responsive brutal QA sulla matrice completa, 125% e 200%.
+17. Accessibility + Performance + Motion QA.
+18. Legacy runtime/dead-code cleanup.
+19. Release candidate → review → approvazione → merge `main`.
 
 Non iniziare una fase successiva senza chiusura e approvazione della precedente. Nessun merge o release e' implicito.
