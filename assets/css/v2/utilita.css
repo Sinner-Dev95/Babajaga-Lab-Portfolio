@@ -1,0 +1,64 @@
+/*
+ * Babajaga V2 — utilities v0.1
+ *
+ * Regole di ammissione:
+ * - una utility descrive una relazione di layout o accessibilità;
+ * - non contiene colori, font o contenuti specifici di una sezione;
+ * - varianti responsive entrano soltanto quando un caso reale le richiede;
+ * - un pattern usato una sola volta resta nella composizione della sezione.
+ */
+
+:where([data-babajaga-tema="v2"] .u-contenitore) {
+    inline-size: min(
+        calc(100% - (2 * var(--margine-pagina))),
+        var(--larghezza-pagina)
+    );
+    margin-inline: auto;
+}
+
+:where([data-babajaga-tema="v2"] .u-griglia) {
+    --colonne: 4;
+    --distanza-righe: var(--canale-griglia);
+    --distanza-colonne: var(--canale-griglia);
+
+    display: grid;
+    grid-template-columns: repeat(var(--colonne), minmax(0, 1fr));
+    gap: var(--distanza-righe) var(--distanza-colonne);
+}
+
+:where([data-babajaga-tema="v2"] .u-pila) {
+    --distanza-pila: var(--spazio-4);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--distanza-pila);
+}
+
+:where([data-babajaga-tema="v2"] .u-riga) {
+    --distanza-riga: var(--spazio-4);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--distanza-riga);
+}
+
+:where([data-babajaga-tema="v2"] .u-misura-lettura) {
+    max-inline-size: var(--misura-lettura);
+}
+
+:where([data-babajaga-tema="v2"] .u-misura-stretta) {
+    max-inline-size: var(--misura-testo-stretto);
+}
+
+:where([data-babajaga-tema="v2"] .u-solo-lettori-schermo) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

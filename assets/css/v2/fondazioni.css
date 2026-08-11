@@ -1,0 +1,131 @@
+/*
+ * Babajaga V2 — fondazioni v0.1
+ *
+ * Stato: sperimentale, non ancora collegato al runtime.
+ * Ambito: qualsiasi radice con data-babajaga-tema="v2".
+ *
+ * Durante la migrazione questo file resta isolato dal design system legacy.
+ * Palette, tipografia e misure saranno confermate dopo il concept Hero.
+ */
+
+:where([data-babajaga-tema="v2"]) {
+    /* Colori primitivi — prima ipotesi Cold Signal, non ancora approvata. */
+    --colore-nero-profondo: #050507;
+    --colore-carta-fredda: #f1f0ec;
+    --colore-grafite: #29282f;
+    --colore-testo-secondario-base: #b8b7bd;
+    --colore-viola-elettrico: #7257ff;
+    --colore-blu-minerale: #284bff;
+    --colore-magenta-profondo: #9b285e;
+
+    /* Colori semantici. I componenti consumano questi ruoli. */
+    --colore-superficie: var(--colore-nero-profondo);
+    --colore-superficie-secondaria: var(--colore-grafite);
+    --colore-testo: var(--colore-carta-fredda);
+    --colore-testo-secondario: var(--colore-testo-secondario-base);
+    --colore-linea: rgb(241 240 236 / 16%);
+    --colore-accento: var(--colore-viola-elettrico);
+    --colore-accento-secondario: var(--colore-blu-minerale);
+    --colore-accento-profondo: var(--colore-magenta-profondo);
+    --colore-focus: #a99cff;
+
+    /* Tipografia — Archivo è candidato, non ancora caricato. */
+    --famiglia-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+    --famiglia-corpo: "Archivo", Arial, sans-serif;
+    --famiglia-sistema: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --peso-regolare: 400;
+    --peso-medio: 500;
+    --peso-forte: 700;
+
+    --testo-minimo: clamp(0.72rem, 0.69rem + 0.12vw, 0.8rem);
+    --testo-piccolo: clamp(0.82rem, 0.78rem + 0.16vw, 0.92rem);
+    --testo-corpo: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+    --testo-evidenza: clamp(1.25rem, 1.12rem + 0.58vw, 1.75rem);
+    --testo-titolo: clamp(2.25rem, 1.46rem + 3.4vw, 5.5rem);
+    --testo-display: clamp(3.25rem, 1.2rem + 10vw, 12rem);
+
+    --interlinea-compatta: 0.9;
+    --interlinea-titolo: 0.96;
+    --interlinea-corpo: 1.55;
+    --tracciamento-display: -0.04em;
+    --tracciamento-testo: -0.012em;
+
+    /* Spaziatura. I valori grandi sono fluidi e bounded. */
+    --spazio-1: 0.25rem;
+    --spazio-2: 0.5rem;
+    --spazio-3: 0.75rem;
+    --spazio-4: 1rem;
+    --spazio-5: 1.5rem;
+    --spazio-6: 2rem;
+    --spazio-7: clamp(2.5rem, 2rem + 2vw, 4rem);
+    --spazio-8: clamp(4rem, 3rem + 4vw, 7rem);
+    --spazio-sezione: clamp(5rem, 3rem + 8vw, 12rem);
+    --spazio-capitolo: clamp(8rem, 4rem + 14vw, 18rem);
+
+    /* Misure e griglia. Il numero di colonne viene deciso dalla composizione. */
+    --margine-pagina: clamp(0.75rem, 0.42rem + 1.65vw, 2.5rem);
+    --canale-griglia: clamp(0.5rem, 0.3rem + 0.8vw, 1.25rem);
+    --larghezza-pagina: 120rem;
+    --misura-lettura: 68ch;
+    --misura-testo-stretto: 34ch;
+    --spessore-linea: 1px;
+
+    /* Movimento. I singoli componenti definiscono cosa animare. */
+    --durata-rapida: 140ms;
+    --durata-base: 260ms;
+    --durata-lenta: 700ms;
+    --curva-uscita: cubic-bezier(0.22, 1, 0.36, 1);
+
+    color: var(--colore-testo);
+    background-color: var(--colore-superficie);
+    font-family: var(--famiglia-corpo);
+    font-size: var(--testo-corpo);
+    font-weight: var(--peso-regolare);
+    line-height: var(--interlinea-corpo);
+    letter-spacing: var(--tracciamento-testo);
+    text-rendering: optimizeLegibility;
+}
+
+:where([data-babajaga-tema="v2"], [data-babajaga-tema="v2"] *, [data-babajaga-tema="v2"] *::before, [data-babajaga-tema="v2"] *::after) {
+    box-sizing: border-box;
+}
+
+:where([data-babajaga-tema="v2"] h1, [data-babajaga-tema="v2"] h2, [data-babajaga-tema="v2"] h3) {
+    margin-block: 0;
+    color: inherit;
+    font-family: var(--famiglia-display);
+    text-wrap: balance;
+}
+
+:where([data-babajaga-tema="v2"] p) {
+    margin-block: 0;
+    text-wrap: pretty;
+}
+
+:where([data-babajaga-tema="v2"] img, [data-babajaga-tema="v2"] picture, [data-babajaga-tema="v2"] video, [data-babajaga-tema="v2"] svg) {
+    display: block;
+    max-inline-size: 100%;
+}
+
+:where([data-babajaga-tema="v2"] a) {
+    color: inherit;
+}
+
+:where([data-babajaga-tema="v2"] :focus-visible) {
+    outline: 2px solid var(--colore-focus);
+    outline-offset: 3px;
+}
+
+:where([data-babajaga-tema="v2"]) ::selection {
+    color: var(--colore-superficie);
+    background: var(--colore-testo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where([data-babajaga-tema="v2"]) {
+        --durata-rapida: 0ms;
+        --durata-base: 0ms;
+        --durata-lenta: 0ms;
+    }
+}
