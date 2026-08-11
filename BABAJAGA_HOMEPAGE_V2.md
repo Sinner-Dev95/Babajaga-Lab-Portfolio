@@ -4,8 +4,8 @@ Source of truth progettuale per art direction, information architecture e compos
 
 ## Stato e perimetro
 
-- Stato: TASK R01 Architecture Reset — in human review.
-- Natura: reset documentale e blueprint; nessuna implementazione runtime.
+- Stato: TASK R02 Hero selected direction — in human review.
+- Natura: blueprint aggiornato con la direzione Hero selezionata; nessuna implementazione runtime.
 - Lingua master: italiano.
 - Copy approvato: esclusivamente Hero V1.
 - File runtime, Customizer, font, plugin e dipendenze modificati: nessuno.
@@ -48,19 +48,23 @@ Lo spazio separa, orienta, crea attesa e attribuisce peso. Non è una lacuna da 
 - Mobile-first, progressive enhancement, accessibilità WCAG AA e breakpoint content-driven.
 - Motion solo dopo la qualità e l'approvazione dello statico.
 - Nessun copy, claim, testimonianza, risultato o dato inventato.
+- Direzione Hero selezionata: evoluzione del concept A, `Soglia ottica`, rifinita dagli ultimi screen responsive del PM.
+- Identità Hero: matrioska come unico marchio nell'header; wordmark display `BABAJAGA LAB` nella Hero.
+- Campo atmosferico: nero, griglia verticale e luce fredda blu–viola–magenta; l'arancio resta escluso.
+- Signature gesture: pochi impulsi luminosi discendenti sulle linee della griglia e campo luce in movimento lento.
+- La homepage usa una shell header custom integrata nella Hero; Blocksy resta temporaneamente sulle pagine interne.
 
 ## Decisioni riaperte
 
 - famiglia tipografica finale, pesi e strategia di caricamento;
-- palette e valori HEX;
-- trattamento esatto di gradienti, onde e bagliori;
-- presenza e comportamento della griglia visibile;
-- signature gesture della Hero;
-- Blocksy header/footer oppure shell custom per la homepage;
+- valori HEX finali, contrasto sui punti più chiari e tuning del campo luce;
+- famiglia secondaria e trattamento editoriale della parola `DESIGNER`;
+- intensità, frequenza e tuning prestazionale di onde e impulsi;
+- breakpoint CSS e soglia `short` effettivi;
+- architettura del footer e successiva estensione della shell alle pagine interne;
 - naming e contenuto di Practice;
 - presenza di Proof e Journal;
-- breakpoint CSS effettivi;
-- motion choreography.
+- timing definitivo della motion choreography dopo il prototipo.
 
 Nessuna di queste decisioni può diventare runtime o Customizer prima dell'approvazione dedicata.
 
@@ -86,7 +90,7 @@ Gli screenshot del portfolio di Charlie Osborne forniti dal PM mostrano:
 
 Reference di supporto: Afternow per la sequenza project-first e la disciplina editoriale. Le reference sono grammatica, non template.
 
-## Direzione visuale da esplorare
+## Direzione visuale selezionata
 
 ### Typography
 
@@ -98,25 +102,25 @@ Reference di supporto: Afternow per la sequenza project-first e la disciplina ed
 
 ### Color
 
-- Campo scuro o quasi nero come prima direzione da testare, non come decisione già approvata.
+- Campo quasi nero approvato come base della Hero.
 - Contrasto alto e testo neutro leggibile.
 - L'arancio è escluso come accent dominante per evitare una copia percettiva della reference.
-- L'accent deve appartenere a Babajaga e funzionare insieme ai colori dei progetti.
-- Gradienti, onde e glow sono materia atmosferica: pochi, grandi e controllati.
-- Ruoli e valori HEX vengono estratti dal concept Hero selezionato.
+- Il campo luce usa ruoli freddi blu, viola e magenta con un nucleo bianco controllato.
+- Gradienti, onde e glow sono materia atmosferica: pochi, grandi, controllati e subordinati al contenuto.
+- I valori HEX esistenti restano di prototipazione finché il rendering reale non supera contrast e visual QA.
 
 ### Grid
 
-- 12 colonne desktop, 6 tablet e 4 mobile costituiscono un modello compositivo iniziale.
+- 6 colonne costituiscono la base mobile-first; tablet e desktop condividono una composizione a 12 colonne.
 - Non sono breakpoint CSS obbligatori; il layout cambia quando il contenuto smette di funzionare.
 - Margini e gutter sono fluidi e bounded.
 - Testo, metadata e visual possono entrare su linee differenti con un ritmo simile a un sequencer: scarti calibrati, non casualità.
 - Le linee possono essere percepibili nella Hero, ma non devono diventare una griglia tecnica disegnata sopra tutto il sito.
 - Offset e colonne vuote sono parte della composizione.
 
-### Signature gesture candidata
+### Signature gesture selezionata
 
-Pochi impulsi o “gocce” luminose possono percorrere alcune linee verticali della griglia.
+Pochi impulsi o “gocce” luminose percorrono verso il basso alcune linee verticali della griglia. Il campo luce inferiore si muove lentamente come materia atmosferica, senza diventare uno starfield letterale.
 
 Condizioni:
 
@@ -125,9 +129,10 @@ Condizioni:
 - nessuna estetica gaming, cyberpunk o screensaver;
 - nessuna informazione affidata al movimento;
 - composizione statica completa in `prefers-reduced-motion`;
-- prova visuale statica prima di qualunque GSAP.
+- nessun moto continuo quando la Hero non è visibile;
+- prova visuale statica e profiling prima del tuning GSAP definitivo.
 
-La signature gesture è una candidata, non una decisione approvata.
+La direzione è approvata; quantità, timing e ampiezza restano parametri di prototipazione.
 
 ## Metodo visual-first
 
@@ -165,19 +170,16 @@ MINIMAL FOOTER
 
 ### Moduli condizionali
 
-- Brand Intro: preludio possibile, progettato dopo la Hero statica.
 - Proof / Testimonials: solo con testimonianze reali e approvate.
 - Journal / Note: solo con contenuti reali; non è un launch blocker.
 
 ### Blueprint completo
 
 ```text
-[OPTIONAL PRELUDE]
-Brand Intro — overlay temporaneo, mai loader
-
 [01]
 Header minimale integrato con Hero
 Hero — identità, copy approvato, griglia e spazio attivo
+Hero opening — overlay a slice temporaneo, solo dopo approvazione dello statico
 
 [02]
 Selected Works — quattro opere, quattro composizioni
@@ -205,14 +207,14 @@ Non appartengono alla homepage V2: services grid, capabilities grid, processo in
 
 ## Header e footer
 
-La decisione architetturale viene presa dopo il concept Hero:
+La Hero selezionata richiede una shell header custom per la sola homepage:
 
-- mantenere Blocksy se permette la composizione approvata senza override fragili;
-- usare una shell custom della sola homepage se è necessaria per integrare brand, navigazione e griglia;
-- in caso di shell custom, riusare menu e dati WordPress esistenti;
-- non hardcodare una seconda navigazione;
-- mantenere temporaneamente Blocksy sulle pagine interne finché non vengono ridisegnate;
-- progettare header, menu mobile, contact e footer come un sistema coerente.
+- la matrioska è l'unico marchio nell'header, senza titolo adiacente;
+- il desktop usa il menu WordPress esistente; tablet e mobile usano un controllo menu accessibile a due linee;
+- logo e navigazione devono restare subordinati al wordmark display della Hero;
+- menu, logo e dati WordPress vengono riusati: nessuna navigazione duplicata o hardcoded;
+- Blocksy resta temporaneamente sulle pagine interne finché non vengono ridisegnate;
+- il footer resta aperto e verrà progettato insieme a contact e navigazione come un sistema coerente.
 
 ## 01 — Hero design brief
 
@@ -231,19 +233,18 @@ Deve presentare identità, disciplina visuale e tono in pochi elementi. È la te
 - Nessuna altezza bloccata esclusivamente a `100vh`.
 - Nessuna dipendenza da JavaScript per contenuto o azioni.
 
-### Output del prossimo task
+### Direzione selezionata — Soglia ottica / A2
 
-Tre concept Hero, ognuno con:
+- header integrato con matrioska sola e navigazione minimale;
+- wordmark display `BABAJAGA LAB` subito sotto l'header, esterno alla navigazione;
+- ruolo e copy approvato collocati nel campo centrale/inferiore e allineati alla griglia;
+- grande vuoto nero attivo tra wordmark e copy;
+- luce fredda blu–viola–magenta che emerge dal fondo;
+- `Selected Works` è l'inizio della sezione successiva, non parte della Hero;
+- desktop e tablet condividono gerarchia e composizione; il mobile le ricompone senza comprimere il desktop;
+- su mobile alto è visibile un anticipo di `Selected Works`; su viewport basso la sezione resta sotto la piega, ma non viene nascosta.
 
-- desktop 1440 × 900;
-- tablet 820 × 1180;
-- mobile 393 × 852;
-- razionale breve;
-- ipotesi type, palette, grid e signature gesture;
-- rischi responsive, accessibilità e performance;
-- confronto esplicito con la reference per dimostrare cosa è stato adattato e cosa evitato.
-
-Nessun concept deve introdurre nuovo copy pubblico.
+Il prossimo task runtime è esclusivamente Header + Hero statici. Motion, GSAP e transizione verso le opere restano fuori scope finché lo statico non supera la review.
 
 ## 02 — Selected Works / Project Gallery
 
@@ -339,7 +340,9 @@ template-parts/home/contact.php       Final Contact
 
 assets/css/design-system.css          token e foundation condivisi
 assets/css/homepage.css               layout e composizione homepage
-assets/js/main.js                     enhancement e bootstrap
+assets/js/main.js                     runtime legacy da non estendere senza verifica
+assets/js/v2/homepage.js              bootstrap V2 proposto
+assets/js/v2/movimento/               moduli motion V2 proposti; non ancora creati
 ```
 
 La scomposizione finale dipende dal codice esistente. Evitare partial senza valore, CSS duplicato, override crescenti, componenti “universali” prematuri e JavaScript necessario alla lettura.
@@ -371,6 +374,9 @@ Regole invarianti:
 - target touch adeguati e focus visibile;
 - `svh`/`dvh` solo con fallback e contenuto mai occultato;
 - linee e gesture possono ridursi o sparire quando disturbano leggibilità o performance.
+- il comportamento della piega dipende anche dall'altezza utile: `short` è una condizione compositiva, non un modello di telefono;
+- sui viewport alti l'anticipo di `Selected Works` è intenzionale; sui viewport bassi resta semplicemente oltre il primo schermo;
+- `Selected Works` non viene mai rimosso dal DOM o nascosto per simulare la differenza fra device.
 
 ## Semantica e accessibilità
 
@@ -394,7 +400,7 @@ body
 - Focus visibile e navigazione tastiera completa.
 - Alt text deciso dall'intento degli asset reali.
 - Reduced motion intenzionale, non semplice spegnimento casuale.
-- Brand Intro eventuale non intercetta focus e non ritarda accesso alla Hero.
+- L'Hero opening non intercetta focus e non ritarda l'accesso ai contenuti reali.
 
 ## Performance e motion
 
@@ -403,6 +409,8 @@ body
 - Nessun smooth-scroll invasivo o scroll hijacking.
 - Nessun pin, scrub o parallax senza motivazione narrativa e QA dedicato.
 - Timeline locali, cleanup e `gsap.matchMedia()` quando GSAP verrà autorizzato.
+- L'apertura a colonne usa un overlay visuale temporaneo derivato dalla Hero reale, `aria-hidden`, non interattivo e rimosso al completamento.
+- Onde e impulsi sono moduli separati dall'intro e si arrestano quando non servono.
 - Preload solo dell'asset LCP realmente necessario.
 - Font limitati a pesi, assi e subset effettivamente usati.
 - Nessun gradiente raster pesante se CSS o SVG producono qualità equivalente.
@@ -417,12 +425,10 @@ body
 
 ## Open decisions
 
-- Scelta tra i tre concept Hero.
 - Archivo o altra famiglia; pesi e secondary type.
-- Palette e accent distintivo.
-- Campo atmosferico e signature gesture.
-- Intensità e presenza delle linee della griglia.
-- Header/footer Blocksy oppure shell custom homepage.
+- Valori HEX definitivi e contrasto del campo luce.
+- Tuning di onde, impulsi e linee della griglia.
+- Footer custom e possibile estensione futura della shell alle pagine interne.
 - Asset e crop finali dei quattro progetti.
 - Naming, tassonomia e copy di Practice.
 - Ritratto, manifesto, firma ed eventuale elemento curatoriale.
@@ -432,11 +438,11 @@ body
 - UI lingua e politica per traduzioni mancanti.
 - Breakpoint effettivi e tuning motion.
 
-## Criteri per chiudere TASK R01
+## Criteri per chiudere TASK R02
 
-- `BABAJAGA_V2.md` e questo blueprint descrivono la stessa architettura.
-- Font e palette precedenti non risultano ancora approvati.
-- Header/footer, Proof e Journal sono decisioni esplicitamente aperte o condizionali.
-- Il metodo visual-first e lo stop dopo ogni sezione sono documentati.
-- Nessuna modifica runtime, plugin, font o Customizer è stata eseguita.
-- Il prossimo task è esclusivamente Hero Concept Sprint dopo human approval.
+- La direzione A2 e gli ultimi screen responsive del PM sono tradotti in regole verificabili.
+- Desktop/tablet, mobile alto e mobile `short` hanno comportamenti distinti ma coerenti.
+- Header custom homepage, griglia 6/12, campo luce e signature gesture sono documentati senza valori runtime prematuri.
+- Il motion contract resta separato dall'implementazione statica.
+- Nessuna modifica runtime, plugin, font, dipendenza o Customizer è stata eseguita.
+- Il prossimo task è esclusivamente Header + Hero statici dopo human review e commit atomico di R02.

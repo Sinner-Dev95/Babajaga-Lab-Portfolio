@@ -9,8 +9,10 @@ Source of truth di prodotto e design per il redesign V2. Le regole operative e d
 - TASK 00 audit: approvato.
 - TASK 01 documentation reset: completed.
 - TASK 02 art direction e homepage blueprint: superato dal reset corrente.
-- TASK R01 Architecture Reset: in human review.
-- Il copy Hero V1 resta approvato. Font, palette, shell header/footer e design system V2 sono riaperti e non ancora approvati.
+- TASK R01 Architecture Reset: completed.
+- TASK DS01 Design System foundations: completed; token ancora isolati e non collegati al runtime.
+- TASK R02 Hero selected direction: in human review.
+- Il copy Hero V1 resta approvato. La direzione Hero, la shell header custom della homepage e il linguaggio cromatico freddo sono selezionati; font, valori finali e tuning restano aperti.
 
 ## Obiettivo e pubblico
 
@@ -71,10 +73,10 @@ La metafora orienta gerarchia, spazio e ritmo. Non autorizza elementi museali le
 La specifica completa è in `BABAJAGA_HOMEPAGE_V2.md`.
 
 - Typography: Archivo è il candidato gratuito da testare per display, heading e body; non è ancora approvato né installato. L'eventuale famiglia secondaria resta aperta e deve avere un ruolo reale.
-- Palette: riaperta. La direzione da esplorare è scura, ad alto contrasto e distinta dalla reference; l'arancio è escluso come accent dominante. Ruoli e valori HEX verranno scelti dopo il concept Hero.
-- Colore: può arrivare dai progetti e da un solo gesto atmosferico controllato. Gradienti, onde e bagliori sono candidati, non elementi obbligatori.
-- Grid editoriale: 12/6/4 è un modello compositivo di lavoro, non una legge CSS. Breakpoint e collapse restano content-driven.
-- Signature gesture candidata: impulsi o gocce luminose che percorrono alcune linee verticali della griglia. Deve essere rara, sobria, non necessaria alla comprensione e validata prima in statico.
+- Palette: campo quasi nero, testo chiaro e luce fredda blu–viola–magenta sono la direzione selezionata; l'arancio è escluso come accent dominante. I valori HEX restano da validare nel prototipo reale.
+- Colore: il campo luce inferiore è l'unico gesto atmosferico primario della Hero; immagini e sezioni successive potranno introdurre colore soltanto con una funzione compositiva.
+- Grid editoriale: 6 colonne mobile-first e 12 colonne su tablet/desktop costituiscono il modello selezionato. Breakpoint e collapse restano content-driven.
+- Signature gesture selezionata: pochi impulsi luminosi discendono su alcune linee della griglia mentre il campo luce si muove lentamente. Il gesto deve restare raro, sobrio e non necessario alla comprensione.
 - Principio centrale: `SPACE IS CONTENT`.
 
 Instrument Sans, IBM Plex Mono, Manrope, Azeret Mono, Warm Paper e la palette runtime corrente sono legacy o ipotesi superate, non vincoli V2. Il task corrente non autorizza installazione font, modifica del Customizer o implementazione del design system.
@@ -109,11 +111,11 @@ La specifica completa e i wireframe sono in `BABAJAGA_HOMEPAGE_V2.md`.
 8. Final Contact.
 9. Minimal Footer.
 
-La versione essenziale di lancio può essere: `Hero → Works → Practice → About → Contact`. Project Gallery è il nucleo della pagina. Brand Intro resta un possibile preludio da progettare e implementare dopo l'approvazione della Hero statica.
+La versione essenziale di lancio può essere: `Hero → Works → Practice → About → Contact`. Project Gallery è il nucleo della pagina. L'Hero opening a colonne è parte della regia Hero e verrà implementata soltanto dopo l'approvazione dello statico.
 
 Non migrare nella home V2 services grid, capabilities grid, processo in quattro step, logo tech wall, statistiche decorative, testimonial inventate, percentuali, tag progetto o descrizioni lunghe. Proof e Journal entrano solo quando contenuto, funzione e qualità giustificano il loro spazio.
 
-Header e footer della homepage potranno usare una shell custom nel child theme per integrarsi con l'art direction, ma la decisione resta aperta fino al concept Hero. In caso di shell custom si riusa il menu WordPress esistente: nessuna navigazione duplicata o hardcoded. Le pagine interne possono mantenere temporaneamente Blocksy.
+La homepage userà una shell header custom nel child theme per integrare matrioska, navigazione, griglia e Hero. Si riusano logo e menu WordPress esistenti: nessuna navigazione duplicata o hardcoded. Le pagine interne mantengono temporaneamente Blocksy; il footer custom resta una decisione successiva.
 
 ### Project Gallery policy
 
@@ -158,10 +160,12 @@ Prima del case study system verificare nel CMS contenuti, media, alt, URL e dati
 
 ## Copy policy
 
-Il solo copy V1 approvato è:
+Il copy Hero V1 approvato è:
 
 - `WEB DESIGNER & DEVELOPER`;
 - `Il web è un lavoro di design, sviluppo e cura. Per me, anche un po’ d’arte.`
+
+Il brand identifier `BABAJAGA LAB` è approvato come wordmark display della Hero; non costituisce un nuovo claim.
 
 Non riscriverlo durante TASK R01 o durante il primo Hero Concept Sprint. Tutto il restante copy V2 viene sviluppato e approvato separatamente con il proprietario.
 
@@ -201,22 +205,24 @@ Stato legacy:
 - USAL = legacy motion system, non vincolo architetturale V2;
 - non rimuovere runtime finche' un task di codice approvato non lo prevede.
 
-## Brand intro
+## Hero opening
 
-Concept approvato:
+La precedente intro bianca con symbol reveal e curtain è superata dalla direzione R02.
 
-`WHITE FULLSCREEN → Babajaga symbol → symbol reveal → BABAJAGA wordmark reveal → short hold → white curtain lift → hero reveal`
+Concept selezionato:
 
-Target indicativo: 1.4–1.8 secondi. Non e' un loader e non deve attendere artificialmente il caricamento.
+`HERO STATICAMENTE PRESENTE → SLICE DI GRIGLIA SALGONO IN ASINCRONO → COMPOSIZIONE SI RICOMPONE → OVERLAY RIMOSSO → HERO REALE RESTA ATTIVA`
 
-- progettarla insieme alla hero;
-- implementarla solo dopo che la hero statica e' perfetta;
-- prima visita/sessione, senza replay completo page-to-page;
-- `sessionStorage` o equivalente;
-- progressive enhancement e contenuto visibile senza dipendenza dal JS;
-- nessun layout shift;
-- alternativa reduced-motion intenzionale;
-- graceful failure.
+Target indicativo: 1.6–2.2 secondi. Non è un loader e non attende artificialmente immagini, API o `window.load`.
+
+- 6 slice mobile e 12 slice tablet/desktop, allineate alla griglia visibile;
+- ordine irregolare ma prestabilito, senza semplice onda sinistra-destra;
+- ogni slice mostra la propria porzione reale di logo, wordmark, copy, griglia e campo luce;
+- overlay esclusivamente visuale, temporaneo, `aria-hidden` e non interattivo;
+- Hero statica completa senza JavaScript e nessun layout shift;
+- `prefers-reduced-motion`: accesso diretto allo stato finale;
+- onde e impulsi costituiscono un modulo ambientale separato dall'apertura;
+- replay per sessione e tuning definitivo restano da decidere dopo il prototipo.
 
 ## Responsive
 
@@ -271,12 +277,12 @@ Nessuna installazione di Polylang o altra modifica runtime e' autorizzata dal ta
 
 1. Git/GitHub safety — completato.
 2. Documentation reset — TASK 01 — completato.
-3. Architecture Reset — TASK R01 — in human review.
-4. Hero Concept Sprint: tre direzioni visuali, senza codice runtime.
-5. Hero selected direction: desktop, tablet e mobile.
-6. Hero static foundation + decisione sulla homepage shell custom/Blocksy.
+3. Architecture Reset — TASK R01 — completato.
+4. Design System foundations — TASK DS01 — completato e isolato dal runtime.
+5. Hero Concept Sprint + selected direction — TASK R02 — in human review.
+6. Hero static foundation + shell header custom della homepage.
 7. Estrazione dei primi token V2 dimostrati dalla Hero.
-8. Hero motion + Brand Intro, solo dopo approvazione dello statico.
+8. Hero opening a colonne + movimento ambientale, solo dopo approvazione dello statico.
 9. Selected Works / Project Gallery.
 10. Practice.
 11. Manifesto / About.

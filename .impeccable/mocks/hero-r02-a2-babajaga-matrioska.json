@@ -1,0 +1,10 @@
+{
+  "task": "R02 Hero selected direction",
+  "concept": "A2 — Soglia ottica con matrioska",
+  "selected_direction": true,
+  "approved": false,
+  "status": "study_superseded_by_pm_responsive_screens",
+  "reference": "Concept A, logo matrioska fornito dal PM e successivi screen desktop/mobile",
+  "prompt": "Tavola responsive desktop, tablet e mobile per Babajaga Lab. Header custom con sola matrioska, wordmark display molto grande, griglia verticale, grande vuoto nero, ruolo e copy approvato nella zona centrale/inferiore, luce fredda blu-viola-magenta e inizio della sezione Selected Works. Nessun arancione o UI generica.",
+  "note": "La tavola generata conserva BABAJAGA senza LAB e resta uno studio. Gli screen successivi del PM, con BABAJAGA LAB e comportamenti distinti per mobile alto e viewport basso, sono la reference più recente per il prototipo statico."
+}
